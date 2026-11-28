@@ -72,7 +72,7 @@ La famille WordPress regroupe **7 projets** : Dendrila Privacy (0.0.5 publié su
 - Dendrila Form Sentinel : privé, 0.1.0-alpha, références de formulaires uniquement, **pas de test de soumission/réception**.
 - Dendrila Accessibility Assistant : public, 0.1.0-alpha, **pas de certification RGAA/WCAG**, couverture partielle explicitée.
 - Dendrila Age Assurance : privé, fondation en PR, **médias directement exposés non protégés**.
-- Dendrila Monitor : privé, prototypes en PR ; **aucune offre Solo payante**, Studio/Agence non commercialisés.
+- Dendrila Monitor : état historique au 11 octobre, remplacé par la commercialisation Studio/Agence du 28 novembre 2026. **Aucune offre Solo payante.**
 
 Le moteur PHP « Dendrila Forms » indépendant reste classé dans **Applis web** et possède sa fiche distincte de l'extension WordPress. Les fiches ne créent des liens GitHub publics que lorsque les dépôts le sont. Les dépôts privés renvoient vers le contact du Potager.
 
@@ -101,3 +101,7 @@ Nouvelle carte en Applis web et fiches FR/EN. Présentation honnête d'une démo
 Le projet autonome **Communication libre** disparaît du catalogue public. Il est remplacé par la présentation des **contributions indépendantes à SimpleX Chat**, logiciel libre créé et maintenu par l'équipe SimpleX, et non par Le Potager du Web. Deux PR sont documentées sur le fork `jasmin-abernathy/simplex-chat` : #2 (option Android de proximité, ticket amont #7507) et #1 (export manuel préliminaire vers Resilience Vault). Ni intégration amont ni validation complète ni APK officiel ne doivent être revendiqués. Les demandes #5138/#2398 sur les appels de groupe sont seulement à l'étude.
 
 La carte est rangée dans **Applications** : 7 WordPress, 3 Gestion de sites, **5 Applications**, **4 Applis web** (19 cartes/langue). Les fiches sont désormais `/projets/simplex-chat/` et `/en/projects/simplex-chat/`. Les deux anciennes fiches `communication-libre` sont à retirer de la production par le script sécurisé (sauvegarde avant retrait ciblé). Le total synchronisé reste **38 fiches** et **44 fichiers statiques**. Le sitemap ne doit plus contenir les anciennes routes. Vérifier le déploiement HTTP séparément : un commit GitHub ne vaut pas preuve de publication.
+
+## Commercialisation Dendrila Monitor — 28 novembre 2026
+
+Les licences Studio (10 sites) et Agence (50 sites) sont commercialisées. Le site officiel https://dendrila.lepotager.org/tarifs/ est la référence pour les tarifs et la souscription. Le catalogue FR/EN conserve ses cartes, mais ne doit plus présenter ces licences comme des prototypes indisponibles. Toute modification commerciale doit vérifier les quatre fiches Privacy/Monitor et les deux accueils. Privacy reste gratuit.

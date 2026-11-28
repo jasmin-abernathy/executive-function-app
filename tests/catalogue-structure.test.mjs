@@ -78,8 +78,9 @@ for (const p of ['projets/dendrila-privacy/index.html','en/projects/dendrila-pri
  assert.ok(!/solo/i.test(html),p+' : offre Solo supprimée');
  assert.ok(html.includes(p.startsWith('en/')?'€99':'99 €'),p+' : tarif Studio manquant');
  assert.ok(html.includes(p.startsWith('en/')?'€199':'199 €'),p+' : tarif Agence manquant');
- assert.ok(html.includes(p.startsWith('en/')?'Advanced prototype':'Prototype avancé'),p+' : Studio doit être présenté comme avancé');
- assert.ok(html.includes(p.startsWith('en/')?'Planning · partial features':'En conception · fonctions partielles'),p+' : Agence doit être présentée comme moins avancée');
+ assert.ok(html.includes(p.startsWith('en/')?'€390':'390 €')&&html.includes(p.startsWith('en/')?'€890':'890 €'),p+' : tarifs à vie manquants');
+ assert.ok(html.includes('https://dendrila.lepotager.org/tarifs/')&&html.includes('#agence')&&html.includes('#studio'),p+' : souscription officielle absente');
+ assert.ok(!/Advanced prototype|Prototype avancé|Planning · partial features|En conception · fonctions partielles|Subscription not available|Abonnement non disponible|prix de travail non définitifs|provisional estimates/i.test(html),p+' : statut commercial obsolète');
  assert.ok(html.includes('class="privacy-detail"'),p+' : la page manque son sélecteur CSS dédié');
  assert.ok(html.includes('/assets/project-detail.css?v=20261010-mobilefix1'),p+' : cache du CSS non invalidé');
 }
@@ -129,7 +130,7 @@ for(const slug of ['dendrila-simple-edit','dendrila-forms-wordpress','dendrila-f
   const en=read('en/projects/'+slug+'/index.html');
   assert.ok(fr.includes('WordPress')&&en.includes('WordPress'),slug+' : catégorie WordPress absente');
   assert.ok(fr.includes('class="detail-section"')&&en.includes('class="detail-section"'),slug+' : détails incomplets');
-  const reviewDates = {'dendrila-accessibility-assistant': '2026-10-28', 'dendrila-simple-edit': '2026-11-26'};
+  const reviewDates = {'dendrila-accessibility-assistant': '2026-10-28', 'dendrila-simple-edit': '2026-11-26', 'dendrila-monitor': '2026-11-28'};
   const reviewed = reviewDates[slug] || '2026-10-11';
   assert.ok(fr.includes(reviewed) && en.includes(reviewed), slug+' : date de révision manquante');
   assert.ok(read('sitemap.xml').includes('/projets/'+slug+'/'),slug+' : sitemap FR incomplet');
@@ -147,3 +148,5 @@ for (const prefix of ['projets/', 'en/projects/']) {
   const page = read(prefix + 'dendrila-simple-edit/index.html');
   assert.ok(page.includes('href="https://github.com/jasmin-abernathy/dendrila-simple-edit"'));
 }
+
+for(const p of ["index.html","en/index.html","projets/dendrila-monitor/index.html","en/projects/dendrila-monitor/index.html"]){const html=read(p);assert.ok(!/non commercialisé|not sold|not yet commercialized|multi-site prototypes · unavailable|ne sont pas commercialisés/i.test(html),p+" : ancienne indisponibilité Dendrila Monitor");if(p.includes("dendrila-monitor/"))assert.ok(html.includes("https://dendrila.lepotager.org/tarifs/")&&html.includes("#agence"),p+" : souscription agence absente");}
