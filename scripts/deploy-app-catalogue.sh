@@ -34,7 +34,7 @@ printf 'Révision GitHub : %s\nDossier cible : %s\n' "$SHA" "$LIVE"
 TMP="$(mktemp -d)"
 trap 'rm -rf "$TMP"' EXIT
 
-FILES=(index.html en/index.html assets/style.css assets/app.js assets/project-detail.css sitemap.xml adhd-app/v2/index.php)
+FILES=(index.html en/index.html assets/style.css assets/app.js assets/project-detail.css sitemap.xml adhd-app/.htaccess adhd-app/v2/index.php)
 [[ -f "$LIVE/adhd-app/v2/index.php" && ! -L "$LIVE/adhd-app/v2/index.php" ]] || fail "Point d’entrée existant du questionnaire non identifié."
 PAGES=()
 git -C "$REPO" ls-tree -r --name-only origin/main -- "$SRC/projets" "$SRC/en/projects" > "$TMP/pages-list.txt" || fail "Liste des fiches Git indisponible."

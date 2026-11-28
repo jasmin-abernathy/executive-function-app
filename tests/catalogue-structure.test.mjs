@@ -150,3 +150,6 @@ for (const prefix of ['projets/', 'en/projects/']) {
 }
 
 for(const p of ["index.html","en/index.html","projets/dendrila-monitor/index.html","en/projects/dendrila-monitor/index.html"]){const html=read(p);assert.ok(!/non commercialisé|not sold|not yet commercialized|multi-site prototypes · unavailable|ne sont pas commercialisés/i.test(html),p+" : ancienne indisponibilité Dendrila Monitor");if(p.includes("dendrila-monitor/"))assert.ok(html.includes("https://dendrila.lepotager.org/tarifs/")&&html.includes("#agence"),p+" : souscription agence absente");}
+
+// The v2 questionnaire keeps SQL schemas beside its public entry point.
+assert.ok(read('adhd-app/.htaccess').includes('sql|sqlite3?|db')&&read('adhd-app/.htaccess').includes('Require all denied'),'Questionnaire database files must not be web-accessible');

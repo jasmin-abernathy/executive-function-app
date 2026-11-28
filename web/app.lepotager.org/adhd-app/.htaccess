@@ -12,5 +12,10 @@ DirectoryIndex index.php
   Require all denied
 </FilesMatch>
 
+# Database schemas and dumps are for server-side maintenance only.
+<FilesMatch "(?i)\.(?:sql|sqlite3?|db)(?:\.(?:gz|zip|bz2|xz))?$">
+  Require all denied
+</FilesMatch>
+
 RewriteEngine On
 RewriteRule ^(?:includes|sql|storage)/ - [F,L]
