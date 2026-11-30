@@ -23,3 +23,13 @@ DirectoryIndex index.html index.php
   ExpiresByType image/webp "access plus 30 days"
   ExpiresByType image/x-icon "access plus 30 days"
 </IfModule>
+
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  # Consolide les pages consultables vers leur URL HTTPS canonique.
+  RewriteCond %{REQUEST_METHOD} ^(?:GET|HEAD)$
+  RewriteCond %{REQUEST_URI} !^/\.well-known/(?:acme-challenge|pki-validation)(?:/|$) [NC]
+  RewriteCond %{HTTP_HOST} ^app\.lepotager\.org(?::(?:80|443))?$ [NC]
+  RewriteCond %{HTTPS} !=on
+  RewriteRule ^ https://app.lepotager.org%{REQUEST_URI} [R=301,L,NE]
+</IfModule>
