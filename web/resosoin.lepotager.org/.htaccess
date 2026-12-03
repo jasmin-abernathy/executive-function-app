@@ -1,5 +1,14 @@
 Options -Indexes
 DirectoryIndex index.html
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  # Alias publics de l'étude : le moteur PHP, ses sessions et ses données restent sur app.
+  # Redirection temporaire, lecture uniquement ; ne pas exposer l'API ou l'administration.
+  RewriteCond %{REQUEST_METHOD} ^(?:GET|HEAD)$
+  RewriteRule ^questionnaire(?:/index\.php|/)?$ https://app.lepotager.org/resosoin/questionnaire/ [R=302,L,NE]
+  RewriteCond %{REQUEST_METHOD} ^(?:GET|HEAD)$
+  RewriteRule ^questionnaire/(invitation|confidentialite|resultats)\.php$ https://app.lepotager.org/resosoin/questionnaire/$1.php [R=302,L,NE]
+</IfModule>
 <IfModule mod_headers.c>
   Header always set Strict-Transport-Security "max-age=604800"
   Header always set X-Content-Type-Options "nosniff"

@@ -26,6 +26,10 @@ DirectoryIndex index.html index.php
 
 <IfModule mod_rewrite.c>
   RewriteEngine On
+  # Ancienne vitrine RésoSoin : ne jamais rediriger le questionnaire ni son API.
+  RewriteCond %{REQUEST_METHOD} ^(?:GET|HEAD)$
+  RewriteCond %{HTTP_HOST} ^app\.lepotager\.org(?::(?:80|443))?$ [NC]
+  RewriteRule ^resosoin(?:/index\.php|/)?$ https://resosoin.lepotager.org/ [R=301,L,NE]
   # Consolide les pages consultables vers leur URL HTTPS canonique.
   RewriteCond %{REQUEST_METHOD} ^(?:GET|HEAD)$
   RewriteCond %{REQUEST_URI} !^/\.well-known/(?:acme-challenge|pki-validation)(?:/|$) [NC]

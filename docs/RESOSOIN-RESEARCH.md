@@ -2,10 +2,12 @@
 
 ## Emplacement public
 
-- Présentation : `https://app.lepotager.org/resosoin/`
+- Présentation : `https://resosoin.lepotager.org/` (l'ancienne vitrine redirige en 301).
 - Questionnaire : `https://app.lepotager.org/resosoin/questionnaire/`\n- Invitation neutre : `https://app.lepotager.org/resosoin/questionnaire/invitation.php`
 - Confidentialité : `https://app.lepotager.org/resosoin/questionnaire/confidentialite.php`
 - Résultats agrégés : `https://app.lepotager.org/resosoin/questionnaire/resultats.php`
+
+Les alias publics `https://resosoin.lepotager.org/questionnaire/`, `invitation.php`, `confidentialite.php` et `resultats.php` redirigent en 302 vers leurs équivalents sur app.lepotager.org, sans migrer les sessions, l'API ni les réponses. Les paramètres de recrutement sont conservés.
 
 ## Positionnement testé
 
