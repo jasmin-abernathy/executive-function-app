@@ -13,7 +13,7 @@ git -C "$REPO" fetch -q origin main
 SHA=$(git -C "$REPO" rev-parse origin/main)
 TMP=$(mktemp -d)
 trap 'rm -rf "$TMP"' EXIT
-FILES=(index.html professionnels/index.html patients/index.html hebergement-hds/index.html assets/site.css assets/accessibility.js assets/logo.png robots.txt sitemap.xml .htaccess googlee9c2402d1261c69c.html)
+FILES=(demonstration.php assets/demo-form.js assets/site.css index.html professionnels/index.html patients/index.html hebergement-hds/index.html assets/accessibility.js assets/logo.png robots.txt sitemap.xml googlee9c2402d1261c69c.html .htaccess)
 for f in "${FILES[@]}"; do
   mkdir -p "$TMP/$(dirname "$f")"
   git -C "$REPO" show "$SHA:$SOURCE/$f" > "$TMP/$f"
@@ -41,8 +41,19 @@ ns={'s':'http://www.sitemaps.org/schemas/sitemap/0.9'}
 tree=ET.parse(os.path.join(root,'sitemap.xml'))
 assert {x.text for x in tree.findall('s:url/s:loc',ns)}=={'https://resosoin.lepotager.org'+x for x in urls}
 assert open(os.path.join(root,'assets/logo.png'),'rb').read(8)==b'\x89PNG\r\n\x1a\n'
-print('Validation HTML/SEO/XML/PNG OK')
+for path in ['index.html','professionnels/index.html']:
+    html=open(os.path.join(root,path),encoding='utf-8').read()
+    assert '<dialog id="demo-dialog"' in html
+    assert 'action="/demonstration.php" method="post"' in html
+    assert 'data-demo-open' in html and '/assets/demo-form.js?v=20261203-demo1' in html
+    assert 'name="token"' in html and 'name="email"' in html
+    assert 'mailto:contact@lepotager.org?subject=R%C3%A9soSoin%20-%20Cabinet%20pilote' not in html
+assert "form-action 'self'" in open(os.path.join(root,'.htaccess'),encoding='utf-8').read()
+print('Validation HTML/SEO/XML/PNG/formulaire OK')
 PY
+php -l "$TMP/demonstration.php"
+git -C "$REPO" show "$SHA:scripts/test-resosoin-demo.php" > "$TMP/test-demo.php"
+php "$TMP/test-demo.php" "$TMP/demonstration.php"
 CHANGED=0
 for f in "${FILES[@]}"; do cmp -s "$TMP/$f" "$LIVE/$f" || CHANGED=1; done
 if [[ "$CHANGED" == 1 ]]; then
@@ -58,7 +69,7 @@ if [[ "$CHANGED" == 1 ]]; then
   done
 fi
 for f in "${FILES[@]}"; do cmp -s "$TMP/$f" "$LIVE/$f"; done
-for path in / /professionnels/ /patients/ /hebergement-hds/ /robots.txt /sitemap.xml /assets/site.css /assets/logo.png /assets/accessibility.js /googlee9c2402d1261c69c.html; do
+for path in / /professionnels/ /patients/ /hebergement-hds/ /robots.txt /sitemap.xml /assets/site.css /assets/logo.png /assets/accessibility.js /assets/demo-form.js /googlee9c2402d1261c69c.html; do
   curl -fsS --max-time 15 "https://resosoin.lepotager.org$path" > "$TMP/live"
   case "$path" in
     */) cmp -s "$TMP${path}index.html" "$TMP/live";;
@@ -68,6 +79,9 @@ for path in / /professionnels/ /patients/ /hebergement-hds/ /robots.txt /sitemap
     /assets/*) cmp -s "$TMP$path" "$TMP/live";;
   esac
 done
+# HEAD checks the public PHP route without opening a session or submitting anything.
+curl -fsSI --max-time 15 'https://resosoin.lepotager.org/demonstration.php' > "$TMP/demo-headers"
+grep -qi '^X-Robots-Tag: noindex, nofollow' "$TMP/demo-headers"
 mkdir -p "$HOME/private/github-deploy/status"
 printf '{"sha":"%s","status":"verified","date":"%s"}\n' "$SHA" "$(date -u +%FT%TZ)" > "$HOME/private/github-deploy/status/resosoin-site.json.tmp"
 mv "$HOME/private/github-deploy/status/resosoin-site.json.tmp" "$HOME/private/github-deploy/status/resosoin-site.json"
