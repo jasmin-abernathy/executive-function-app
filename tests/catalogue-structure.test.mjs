@@ -7,7 +7,7 @@ const base = fileURLToPath(new URL('../web/app.lepotager.org/', import.meta.url)
 const read = path => readFileSync(join(base,path),'utf8');
 const external = new Map([
   ['vevak','https://vevak.lepotager.org/'],
-  ['resosoin','/resosoin/'],
+  ['resosoin','https://resosoin.lepotager.org/'],
   ['librairie-universelle','https://librairie.lepotager.org/'],
   ['atelier-epub','https://epub-gen.lepotager.org/'],
 ]);
