@@ -13,6 +13,16 @@ demo_check(demo_fails(fn()=>demo_validate(array_replace($valid,['interest'=>'med
 demo_check(demo_fails(fn()=>demo_validate(array_replace($valid,['website'=>'spam']))),'Honeypot');
 demo_check(demo_fails(fn()=>demo_validate(array_replace($valid,['name'=>['invalid']]))),'Reject array values');
 demo_check(DEMO_RECIPIENT==='contact@lepotager.org','Fixed internal recipient');
+$mail=demo_mail_content($valid,'test123');
+demo_check(str_contains($mail['text'],"\r\nNom et prénom : Camille Exemple\r\nE-mail professionnel : professionnel@example.org\r\nCabinet ou structure : Cabinet fictif\r\n"),'Separate plain text lines');
+demo_check(str_contains($mail['html'],'<strong>Nom et prénom</strong><br>Camille Exemple</p>'),'HTML name field');
+demo_check(str_contains($mail['html'],'<strong>E-mail professionnel</strong><br>'),'HTML email line break');
+demo_check(str_contains($mail['html'],'<strong>Cabinet ou structure</strong><br>Cabinet fictif</p>'),'HTML organization field');
+demo_check(str_contains($mail['html'],'Échanger sur un futur pilote')&&str_contains($mail['text'],'Référence : test123'),'Interest and receipt preserved');
+$unsafe=demo_mail_content(array_replace($valid,['name'=>'<img src=x onerror=alert(1)>','organization'=>'Cabinet & Associés']),'test123');
+demo_check(!str_contains($unsafe['html'],'<img')&&str_contains($unsafe['html'],'&lt;img')&&str_contains($unsafe['html'],'Cabinet &amp; Associés'),'HTML escaping');
+demo_check(str_contains(demo_mail_content(array_replace($valid,['organization'=>'']),'test123')['text'],'Non renseigné'),'Optional organization');
+
 $_SESSION=[];
 $t=demo_token();
 demo_check(strlen($t)===64&&demo_token()===$t,'Stable CSRF token');

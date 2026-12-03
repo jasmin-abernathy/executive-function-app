@@ -92,19 +92,62 @@ function demo_rate_take(string $dir,string $ip,?int $now=null): bool {
         flock($lock,LOCK_UN);fclose($lock);
     }
 }
+// Independent HTML and plain-text parts: mail clients must not collapse the field breaks.
+function demo_mail_content(array $data,string $receipt): array {
+    $organization=$data['organization']!==''?$data['organization']:'Non renseigné';
+    $interest=DEMO_INTERESTS[$data['interest']];
+    $text=implode("\r\n",[
+        'RÉSOSOIN — NOUVELLE DEMANDE DE DÉMONSTRATION',
+        '',
+        'DEMANDE',
+        $interest,
+        '',
+        'COORDONNÉES',
+        'Nom et prénom : '.$data['name'],
+        'E-mail professionnel : '.$data['email'],
+        'Cabinet ou structure : '.$organization,
+        '',
+        'SUITE À DONNER',
+        'Répondre à ce message pour convenir d’un échange.',
+        '',
+        'Référence : '.$receipt,
+        'Contact professionnel uniquement. Ne pas transmettre de données de santé.',
+    ]);
+    $e=static fn(string $v):string=>demo_escape($v);
+    $html='<!doctype html><html lang="fr"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>RésoSoin — demande de démonstration</title></head>'
+        .'<body style="margin:0;padding:16px;background-color:#f0f7fc;color:#082c50;font-family:Arial,Helvetica,sans-serif;font-size:16px;line-height:1.55;">'
+        .'<div style="max-width:560px;margin:0 auto;background-color:#ffffff;border:1px solid #cbdde9;border-radius:12px;overflow:hidden;">'
+        .'<div style="background-color:#073966;color:#ffffff;padding:20px 20px 16px;">'
+        .'<p style="font-size:14px;letter-spacing:1px;margin:0 0 6px;font-weight:bold;">RÉSOSOIN</p>'
+        .'<h1 style="font-size:23px;line-height:1.25;margin:0;color:#ffffff;">Nouvelle demande de démonstration</h1></div>'
+        .'<div style="padding:20px;">'
+        .'<h2 style="font-size:15px;margin:0 0 6px;color:#075e9b;">DEMANDE</h2>'
+        .'<p style="font-size:17px;font-weight:bold;margin:0 0 22px;overflow-wrap:anywhere;">'.$e($interest).'</p>'
+        .'<h2 style="font-size:15px;margin:0 0 10px;color:#075e9b;">COORDONNÉES</h2>'
+        .'<p style="margin:0 0 12px;overflow-wrap:anywhere;"><strong>Nom et prénom</strong><br>'.$e($data['name']).'</p>'
+        .'<p style="margin:0 0 12px;overflow-wrap:anywhere;"><strong>E-mail professionnel</strong><br><span style="word-break:break-word;">'.$e($data['email']).'</span></p>'
+        .'<p style="margin:0 0 22px;overflow-wrap:anywhere;"><strong>Cabinet ou structure</strong><br>'.$e($organization).'</p>'
+        .'<div style="padding:14px;background-color:#eaf7ff;border-left:4px solid #075e9b;border-radius:6px;color:#082c50;">'
+        .'<p style="margin:0;"><strong>Suite à donner</strong><br>Répondre à ce message pour convenir d’un échange.</p></div>'
+        .'<p style="margin:20px 0 0;font-size:13px;color:#415b70;">Référence : '.$e($receipt).'</p>'
+        .'<p style="margin:6px 0 0;font-size:13px;color:#415b70;">Contact professionnel uniquement. Ne pas transmettre de données de santé.</p>'
+        .'</div></div></body></html>';
+    return ['subject'=>'RésoSoin — demande de démonstration','text'=>$text,'html'=>$html];
+}
 function demo_send(array $data,string $receipt): void {
-    // Reuse the already configured Potager SMTP, without reading or copying secrets.
+    // Reuse the already configured Potager SMTP, without altering other forms.
     $bootstrap=dirname(__DIR__).'/lepotager.org/includes/mail-bootstrap.php';
     if(!is_file($bootstrap)||!is_readable($bootstrap))throw new RuntimeException('Contact mailer unavailable');
     require_once $bootstrap;
-    $body="Nouvelle demande de démonstration RésoSoin.\n\nRéférence : ".$receipt
-        ."\nNom et prénom : ".$data['name']
-        ."\nE-mail professionnel : ".$data['email']
-        ."\nCabinet ou structure : ".($data['organization']!==''?$data['organization']:'Non renseigné')
-        ."\nSouhait : ".DEMO_INTERESTS[$data['interest']]
-        ."\n\nDemande de contact professionnel uniquement. Ne pas utiliser cette boîte pour des données de santé.";
-    // The recipient is constant. No automatic mail is sent to the visitor.
-    send_site_mail('RésoSoin — demande de démonstration',$body,$data['email'],$data['name'],DEMO_RECIPIENT,'RésoSoin — Le Potager du Web');
+    $content=demo_mail_content($data,$receipt);
+    $mailer=site_mailer();
+    $mailer->addAddress(DEMO_RECIPIENT,'RésoSoin — Le Potager du Web');
+    $mailer->addReplyTo($data['email'],$data['name']);
+    $mailer->Subject=$content['subject'];
+    $mailer->isHTML(true);
+    $mailer->Body=$content['html'];
+    $mailer->AltBody=$content['text'];
+    if(!$mailer->send())throw new RuntimeException('Contact message not accepted');
 }
 function demo_form_page(array $result,int $status,array $values=[]): never {
     http_response_code($status);
