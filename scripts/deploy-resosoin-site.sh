@@ -1,0 +1,72 @@
+#!/usr/bin/env bash
+set -euo pipefail
+umask 077
+REPO="$HOME/repositories/executive-function-app"
+LIVE="$HOME/public_html/resosoin.lepotager.org"
+SOURCE=web/resosoin.lepotager.org
+[[ -d "$REPO/.git" && -d "$LIVE" && ! -L "$LIVE" ]]
+[[ "$(realpath "$LIVE")" == "$(realpath "$HOME")/public_html/resosoin.lepotager.org" ]]
+[[ "$(git -C "$REPO" remote get-url origin)" == *jasmin-abernathy/executive-function-app* ]]
+exec 9>"$HOME/.app-lepotager-deploy.lock"
+flock -n 9 || exit 0
+git -C "$REPO" fetch -q origin main
+SHA=$(git -C "$REPO" rev-parse origin/main)
+TMP=$(mktemp -d)
+trap 'rm -rf "$TMP"' EXIT
+FILES=(index.html professionnels/index.html patients/index.html hebergement-hds/index.html assets/site.css assets/accessibility.js assets/logo.png robots.txt sitemap.xml .htaccess)
+for f in "${FILES[@]}"; do
+  mkdir -p "$TMP/$(dirname "$f")"
+  git -C "$REPO" show "$SHA:$SOURCE/$f" > "$TMP/$f"
+  test -s "$TMP/$f"
+  [[ "$(realpath -m "$LIVE/$f")" == "$LIVE/"* && ! -L "$LIVE/$f" ]]
+done
+python3 - "$TMP" <<'PY'
+import os,sys,xml.etree.ElementTree as ET
+from html.parser import HTMLParser
+root=sys.argv[1]
+urls=['/','/professionnels/','/patients/','/hebergement-hds/']
+titles=set()
+for url in urls:
+    path=os.path.join(root,url.strip('/'),'index.html')
+    txt=open(path,encoding='utf-8').read()
+    assert '<html lang="fr">' in txt and txt.count('<h1>')==1
+    assert 'rel="canonical" href="https://resosoin.lepotager.org'+url+'"' in txt
+    assert '<meta name="description"' in txt
+    assert 'noindex' not in txt
+    assert 'Aucun' in txt or 'aucun' in txt
+    title=txt.split('<title>',1)[1].split('</title>',1)[0]
+    assert title not in titles
+    titles.add(title)
+ns={'s':'http://www.sitemaps.org/schemas/sitemap/0.9'}
+tree=ET.parse(os.path.join(root,'sitemap.xml'))
+assert {x.text for x in tree.findall('s:url/s:loc',ns)}=={'https://resosoin.lepotager.org'+x for x in urls}
+assert open(os.path.join(root,'assets/logo.png'),'rb').read(8)==b'\x89PNG\r\n\x1a\n'
+print('Validation HTML/SEO/XML/PNG OK')
+PY
+CHANGED=0
+for f in "${FILES[@]}"; do cmp -s "$TMP/$f" "$LIVE/$f" || CHANGED=1; done
+if [[ "$CHANGED" == 1 ]]; then
+  BACKUP="$HOME/private/resosoin-site-backups/$(date -u +%Y%m%dT%H%M%SZ)-${SHA:0:8}"
+  mkdir -p "$BACKUP"
+  for f in "${FILES[@]}"; do
+    if [[ -f "$LIVE/$f" ]]; then mkdir -p "$BACKUP/$(dirname "$f")"; cp -p "$LIVE/$f" "$BACKUP/$f"; fi
+    mkdir -p "$LIVE/$(dirname "$f")"
+    chmod 0755 "$LIVE/$(dirname "$f")"
+    install -m 0644 "$TMP/$f" "$LIVE/$f.new"
+    mv -f "$LIVE/$f.new" "$LIVE/$f"
+  done
+fi
+for f in "${FILES[@]}"; do cmp -s "$TMP/$f" "$LIVE/$f"; done
+for path in / /professionnels/ /patients/ /hebergement-hds/ /robots.txt /sitemap.xml /assets/site.css /assets/logo.png /assets/accessibility.js; do
+  curl -fsS --max-time 15 "https://resosoin.lepotager.org$path" > "$TMP/live"
+  case "$path" in
+    */) grep -Fq "https://resosoin.lepotager.org$path" "$TMP/live";;
+    /robots.txt) cmp -s "$TMP/robots.txt" "$TMP/live";;
+    /sitemap.xml) cmp -s "$TMP/sitemap.xml" "$TMP/live";;
+    /assets/*) cmp -s "$TMP$path" "$TMP/live";;
+  esac
+done
+mkdir -p "$HOME/private/github-deploy/status"
+printf '{"sha":"%s","status":"verified","date":"%s"}\n' "$SHA" "$(date -u +%FT%TZ)" > "$HOME/private/github-deploy/status/resosoin-site.json.tmp"
+mv "$HOME/private/github-deploy/status/resosoin-site.json.tmp" "$HOME/private/github-deploy/status/resosoin-site.json"
+echo "RésoSoin verified $SHA"
