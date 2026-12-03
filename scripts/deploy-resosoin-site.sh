@@ -50,8 +50,9 @@ if [[ "$CHANGED" == 1 ]]; then
   mkdir -p "$BACKUP"
   for f in "${FILES[@]}"; do
     if [[ -f "$LIVE/$f" ]]; then mkdir -p "$BACKUP/$(dirname "$f")"; cp -p "$LIVE/$f" "$BACKUP/$f"; fi
-    mkdir -p "$LIVE/$(dirname "$f")"
-    chmod 0755 "$LIVE/$(dirname "$f")"
+    if [[ "$(dirname "$f")" != "." && ! -d "$LIVE/$(dirname "$f")" ]]; then
+      install -d -m 0755 "$LIVE/$(dirname "$f")"
+    fi
     install -m 0644 "$TMP/$f" "$LIVE/$f.new"
     mv -f "$LIVE/$f.new" "$LIVE/$f"
   done
@@ -60,7 +61,7 @@ for f in "${FILES[@]}"; do cmp -s "$TMP/$f" "$LIVE/$f"; done
 for path in / /professionnels/ /patients/ /hebergement-hds/ /robots.txt /sitemap.xml /assets/site.css /assets/logo.png /assets/accessibility.js; do
   curl -fsS --max-time 15 "https://resosoin.lepotager.org$path" > "$TMP/live"
   case "$path" in
-    */) grep -Fq "https://resosoin.lepotager.org$path" "$TMP/live";;
+    */) cmp -s "$TMP${path}index.html" "$TMP/live";;
     /robots.txt) cmp -s "$TMP/robots.txt" "$TMP/live";;
     /sitemap.xml) cmp -s "$TMP/sitemap.xml" "$TMP/live";;
     /assets/*) cmp -s "$TMP$path" "$TMP/live";;
