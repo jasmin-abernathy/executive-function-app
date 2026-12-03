@@ -85,6 +85,7 @@
           <p class="lede">Un site au nom du cabinet, un agenda pensé pour l’équipe et des démarches claires pour les patients : voilà ce que RésoSoin veut construire avec vous. <strong>Le service est encore en étude.</strong></p>
 
           <div class="hero-actions" aria-label="Participer à l'étude RésoSoin">
+            <a class="button button-primary" href="https://resosoin.lepotager.org/">Découvrir la nouvelle vitrine RésoSoin</a>
             <a class="button button-primary" href="/resosoin/questionnaire/?audience=doctor&amp;source=resosoin_page">Je travaille dans un cabinet</a>
             <a class="button button-secondary" href="/resosoin/questionnaire/?audience=patient&amp;source=resosoin_page">Je prends des rendez-vous</a>
           </div>
