@@ -13,7 +13,7 @@ git -C "$REPO" fetch -q origin main
 SHA=$(git -C "$REPO" rev-parse origin/main)
 TMP=$(mktemp -d)
 trap 'rm -rf "$TMP"' EXIT
-FILES=(index.html professionnels/index.html patients/index.html hebergement-hds/index.html assets/site.css assets/accessibility.js assets/logo.png robots.txt sitemap.xml .htaccess)
+FILES=(index.html professionnels/index.html patients/index.html hebergement-hds/index.html assets/site.css assets/accessibility.js assets/logo.png robots.txt sitemap.xml .htaccess googlee9c2402d1261c69c.html)
 for f in "${FILES[@]}"; do
   mkdir -p "$TMP/$(dirname "$f")"
   git -C "$REPO" show "$SHA:$SOURCE/$f" > "$TMP/$f"
@@ -58,12 +58,13 @@ if [[ "$CHANGED" == 1 ]]; then
   done
 fi
 for f in "${FILES[@]}"; do cmp -s "$TMP/$f" "$LIVE/$f"; done
-for path in / /professionnels/ /patients/ /hebergement-hds/ /robots.txt /sitemap.xml /assets/site.css /assets/logo.png /assets/accessibility.js; do
+for path in / /professionnels/ /patients/ /hebergement-hds/ /robots.txt /sitemap.xml /assets/site.css /assets/logo.png /assets/accessibility.js /googlee9c2402d1261c69c.html; do
   curl -fsS --max-time 15 "https://resosoin.lepotager.org$path" > "$TMP/live"
   case "$path" in
     */) cmp -s "$TMP${path}index.html" "$TMP/live";;
     /robots.txt) cmp -s "$TMP/robots.txt" "$TMP/live";;
     /sitemap.xml) cmp -s "$TMP/sitemap.xml" "$TMP/live";;
+    /googlee9c2402d1261c69c.html) cmp -s "$TMP/googlee9c2402d1261c69c.html" "$TMP/live";;
     /assets/*) cmp -s "$TMP$path" "$TMP/live";;
   esac
 done
