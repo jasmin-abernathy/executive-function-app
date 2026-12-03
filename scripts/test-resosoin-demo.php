@@ -23,6 +23,17 @@ $unsafe=demo_mail_content(array_replace($valid,['name'=>'<img src=x onerror=aler
 demo_check(!str_contains($unsafe['html'],'<img')&&str_contains($unsafe['html'],'&lt;img')&&str_contains($unsafe['html'],'Cabinet &amp; Associés'),'HTML escaping');
 demo_check(str_contains(demo_mail_content(array_replace($valid,['organization'=>'']),'test123')['text'],'Non renseigné'),'Optional organization');
 
+foreach(['collecte','relais'] as $intent){
+    $contact=array_replace($valid,['interest'=>$intent,'email'=>'personne@example.org']);
+    demo_check(demo_validate($contact)['interest']===$intent,'Valid public interest '.$intent);
+    $notice=demo_mail_content($contact,'test123');
+    $copy=demo_intent_copy($intent);
+    demo_check($notice['subject']===$copy['subject']&&str_contains($notice['html'],$copy['heading']),'Specific subject and heading '.$intent);
+    demo_check(str_contains($notice['html'],DEMO_INTERESTS[$intent])&&str_contains($notice['text'],$copy['next']),'Specific reason and follow-up '.$intent);
+    demo_check(str_contains($notice['text'],'Adresse e-mail : personne@example.org')&&!str_contains($copy['success'],'démonstration'),'Public address and appropriate confirmation '.$intent);
+}
+demo_check(demo_interest(['collecte'])==='demo'&&demo_interest('medical')==='demo','Safe fallback intent');
+
 $_SESSION=[];
 $t=demo_token();
 demo_check(strlen($t)===64&&demo_token()===$t,'Stable CSRF token');

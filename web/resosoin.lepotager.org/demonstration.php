@@ -1,11 +1,23 @@
 <?php
 declare(strict_types=1);
 
-// Public professional-contact form only. Never accept medical or patient data.
+// Public RésoSoin contact form only. Never accept medical or patient data.
 const DEMO_ORIGIN = 'https://resosoin.lepotager.org';
 const DEMO_RECIPIENT = 'contact@lepotager.org';
 const DEMO_TOKEN_TTL = 1800;
-const DEMO_INTERESTS = ['demo'=>'Découvrir le prototype','pilot'=>'Échanger sur un futur pilote'];
+const DEMO_INTERESTS = ['demo'=>'Découvrir le prototype','pilot'=>'Échanger sur un futur pilote','collecte'=>'Être informé de la collecte','relais'=>'Relayer le projet'];
+
+function demo_interest(mixed $value): string {
+    return is_string($value)&&array_key_exists($value,DEMO_INTERESTS)?$value:'demo';
+}
+function demo_intent_copy(string $interest): array {
+    return match(demo_interest($interest)){
+        'collecte'=>['title'=>'Être informé de la collecte','intro'=>'Laissez vos coordonnées pour être informé du lancement de la campagne de financement participatif, sans paiement ni engagement.','subject'=>'RésoSoin — intérêt pour la collecte','heading'=>'Nouvelle demande d’information sur la collecte','next'=>'Informer cette personne du lancement de la campagne.','success'=>'Merci ! Votre demande a bien été transmise. Nous vous informerons par e-mail du lancement de la collecte.'],
+        'relais'=>['title'=>'Relayer le projet','intro'=>'Laissez vos coordonnées pour recevoir les informations utiles pour relayer RésoSoin.','subject'=>'RésoSoin — proposition de relais','heading'=>'Nouvelle proposition de relais du projet','next'=>'Répondre avec les éléments utiles pour relayer le projet.','success'=>'Merci ! Votre proposition a bien été transmise. Nous vous recontacterons par e-mail avec les informations utiles.'],
+        'pilot'=>['title'=>'Manifester mon intérêt pour un pilote','intro'=>'Indiquez vos coordonnées pour échanger sur un futur pilote, sans engagement ni donnée de santé.','subject'=>'RésoSoin — demande de démonstration','heading'=>'Nouvelle demande de démonstration','next'=>'Répondre à ce message pour convenir d’un échange.','success'=>'Merci ! Votre demande a bien été transmise. Nous vous recontacterons par e-mail au sujet du futur pilote.'],
+        default=>['title'=>'Demander une démonstration','intro'=>'Découvrez le prototype lors d’un échange à distance, sans engagement et uniquement sur des données fictives.','subject'=>'RésoSoin — demande de démonstration','heading'=>'Nouvelle demande de démonstration','next'=>'Répondre à ce message pour convenir d’un échange.','success'=>'Merci ! Votre demande a bien été transmise. Nous vous recontacterons par e-mail pour convenir d’une démonstration.'],
+    };
+}
 
 function demo_escape(string $value): string {
     return htmlspecialchars($value,ENT_QUOTES|ENT_SUBSTITUTE,'UTF-8');
@@ -96,43 +108,48 @@ function demo_rate_take(string $dir,string $ip,?int $now=null): bool {
 function demo_mail_content(array $data,string $receipt): array {
     $organization=$data['organization']!==''?$data['organization']:'Non renseigné';
     $interest=DEMO_INTERESTS[$data['interest']];
+    $copy=demo_intent_copy($data['interest']);
+    $public=in_array($data['interest'],['collecte','relais'],true);
+    $emailLabel=$public?'Adresse e-mail':'E-mail professionnel';
+    $organizationLabel=$public?'Structure ou organisation':'Cabinet ou structure';
+    $notice='Ne pas transmettre de données de santé.';
     $text=implode("\r\n",[
-        'RÉSOSOIN — NOUVELLE DEMANDE DE DÉMONSTRATION',
+        'RÉSOSOIN — '.mb_strtoupper($copy['heading'],'UTF-8'),
         '',
         'DEMANDE',
         $interest,
         '',
         'COORDONNÉES',
         'Nom et prénom : '.$data['name'],
-        'E-mail professionnel : '.$data['email'],
-        'Cabinet ou structure : '.$organization,
+        $emailLabel.' : '.$data['email'],
+        $organizationLabel.' : '.$organization,
         '',
         'SUITE À DONNER',
-        'Répondre à ce message pour convenir d’un échange.',
+        $copy['next'],
         '',
         'Référence : '.$receipt,
-        'Contact professionnel uniquement. Ne pas transmettre de données de santé.',
+        $notice,
     ]);
     $e=static fn(string $v):string=>demo_escape($v);
-    $html='<!doctype html><html lang="fr"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>RésoSoin — demande de démonstration</title></head>'
+    $html='<!doctype html><html lang="fr"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>'.$e($copy['subject']).'</title></head>'
         .'<body style="margin:0;padding:16px;background-color:#f0f7fc;color:#082c50;font-family:Arial,Helvetica,sans-serif;font-size:16px;line-height:1.55;">'
         .'<div style="max-width:560px;margin:0 auto;background-color:#ffffff;border:1px solid #cbdde9;border-radius:12px;overflow:hidden;">'
         .'<div style="background-color:#073966;color:#ffffff;padding:20px 20px 16px;">'
         .'<p style="font-size:14px;letter-spacing:1px;margin:0 0 6px;font-weight:bold;">RÉSOSOIN</p>'
-        .'<h1 style="font-size:23px;line-height:1.25;margin:0;color:#ffffff;">Nouvelle demande de démonstration</h1></div>'
+        .'<h1 style="font-size:23px;line-height:1.25;margin:0;color:#ffffff;">'.$e($copy['heading']).'</h1></div>'
         .'<div style="padding:20px;">'
         .'<h2 style="font-size:15px;margin:0 0 6px;color:#075e9b;">DEMANDE</h2>'
         .'<p style="font-size:17px;font-weight:bold;margin:0 0 22px;overflow-wrap:anywhere;">'.$e($interest).'</p>'
         .'<h2 style="font-size:15px;margin:0 0 10px;color:#075e9b;">COORDONNÉES</h2>'
         .'<p style="margin:0 0 12px;overflow-wrap:anywhere;"><strong>Nom et prénom</strong><br>'.$e($data['name']).'</p>'
-        .'<p style="margin:0 0 12px;overflow-wrap:anywhere;"><strong>E-mail professionnel</strong><br><span style="word-break:break-word;">'.$e($data['email']).'</span></p>'
-        .'<p style="margin:0 0 22px;overflow-wrap:anywhere;"><strong>Cabinet ou structure</strong><br>'.$e($organization).'</p>'
+        .'<p style="margin:0 0 12px;overflow-wrap:anywhere;"><strong>'.$e($emailLabel).'</strong><br><span style="word-break:break-word;">'.$e($data['email']).'</span></p>'
+        .'<p style="margin:0 0 22px;overflow-wrap:anywhere;"><strong>'.$e($organizationLabel).'</strong><br>'.$e($organization).'</p>'
         .'<div style="padding:14px;background-color:#eaf7ff;border-left:4px solid #075e9b;border-radius:6px;color:#082c50;">'
-        .'<p style="margin:0;"><strong>Suite à donner</strong><br>Répondre à ce message pour convenir d’un échange.</p></div>'
+        .'<p style="margin:0;"><strong>Suite à donner</strong><br>'.$e($copy['next']).'</p></div>'
         .'<p style="margin:20px 0 0;font-size:13px;color:#415b70;">Référence : '.$e($receipt).'</p>'
-        .'<p style="margin:6px 0 0;font-size:13px;color:#415b70;">Contact professionnel uniquement. Ne pas transmettre de données de santé.</p>'
+        .'<p style="margin:6px 0 0;font-size:13px;color:#415b70;">'.$e($notice).'</p>'
         .'</div></div></body></html>';
-    return ['subject'=>'RésoSoin — demande de démonstration','text'=>$text,'html'=>$html];
+    return ['subject'=>$copy['subject'],'text'=>$text,'html'=>$html];
 }
 function demo_send(array $data,string $receipt): void {
     // Reuse the already configured Potager SMTP, without altering other forms.
@@ -156,22 +173,25 @@ function demo_form_page(array $result,int $status,array $values=[]): never {
     $ok=!empty($result['receipt'])&&!empty($result['ok']);
     $message=(string)($result['message']??'');
     $token=(string)($result['token']??'');
-    echo '<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>Demander une démonstration — RésoSoin</title><link rel="icon" type="image/png" href="/assets/logo.png"><link rel="stylesheet" href="/assets/site.css?v=20261203-demo1"></head><body><main class="demo-page"><div class="demo-panel"><p class="eyebrow">RésoSoin · professionnels</p><h1>Demander une démonstration</h1><p>Découvrez le prototype lors d’un échange à distance, sans engagement et uniquement sur des données fictives.</p>';
+    $interest=demo_interest($values['interest']??$result['interest']??$_GET['interest']??null);
+    $copy=demo_intent_copy($interest);
+    $back=in_array($interest,['collecte','relais'],true)?'/#soutenir':'/professionnels/';
+    echo '<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>'.$e($copy['title']).' — RésoSoin</title><link rel="icon" type="image/png" href="/assets/logo.png"><link rel="stylesheet" href="/assets/site.css?v=20261203-demo1"></head><body><main class="demo-page"><div class="demo-panel"><p class="eyebrow">RésoSoin · contact</p><h1>'.$e($copy['title']).'</h1><p>'.$e($copy['intro']).'</p>';
     if($message!=='')echo '<p class="demo-feedback" role="'.($ok?'status':'alert').'" data-state="'.($ok?'success':'error').'">'.$e($message).'</p>';
     if($ok){
-        echo '<a class="btn" href="/professionnels/">Revenir à la présentation</a>';
+        echo '<a class="btn" href="'.$e($back).'">Revenir à la présentation</a>';
     }elseif($token!==''){
         echo '<form method="post" action="/demonstration.php"><input type="hidden" name="token" value="'.$e($token).'">'
             .'<label class="demo-field">Nom et prénom *<input name="name" type="text" autocomplete="name" required maxlength="100" value="'.$e((string)($values['name']??'')).'"></label>'
-            .'<label class="demo-field">E-mail professionnel *<input name="email" type="email" autocomplete="email" required maxlength="254" value="'.$e((string)($values['email']??'')).'"></label>'
-            .'<label class="demo-field">Cabinet ou structure <span class="demo-optional">(facultatif)</span><input name="organization" type="text" autocomplete="organization" maxlength="120" value="'.$e((string)($values['organization']??'')).'"></label>'
+            .'<label class="demo-field">Adresse e-mail *<input name="email" type="email" autocomplete="email" required maxlength="254" value="'.$e((string)($values['email']??'')).'"></label>'
+            .'<label class="demo-field">Structure ou organisation <span class="demo-optional">(facultatif)</span><input name="organization" type="text" autocomplete="organization" maxlength="120" value="'.$e((string)($values['organization']??'')).'"></label>'
             .'<label class="demo-field">Votre souhait<select name="interest">';
-        foreach(DEMO_INTERESTS as $key=>$label)echo '<option value="'.$e($key).'"'.(($values['interest']??'demo')===$key?' selected':'').'>'.$e($label).'</option>';
+        foreach(DEMO_INTERESTS as $key=>$label)echo '<option value="'.$e($key).'"'.($interest===$key?' selected':'').'>'.$e($label).'</option>';
         echo '</select></label><div hidden aria-hidden="true"><label>Ne pas remplir<input name="website" type="text" tabindex="-1" autocomplete="off"></label></div>'
-            .'<p class="demo-privacy">Ces coordonnées servent uniquement à répondre à votre demande, sans inscription à une liste de diffusion. Ne renseignez aucune donnée de patient ni information médicale. Pour vos droits ou une demande de suppression : <a href="mailto:contact@lepotager.org">contact@lepotager.org</a>. <a href="https://app.lepotager.org/mentions-legales.html">Mentions légales</a>.</p><p class="demo-privacy">* Champs obligatoires.</p>'
-            .'<div class="demo-actions"><button type="submit" class="btn">Envoyer ma demande</button><a class="btn secondary" href="/professionnels/">Annuler</a></div></form>';
+            .'<p class="demo-privacy">Ces coordonnées servent uniquement à traiter votre demande, notamment vous informer du lancement de la collecte si vous le demandez. Aucune inscription à une newsletter générale. Ne renseignez aucune donnée de patient ni information médicale. Pour vos droits ou une demande de suppression : <a href="mailto:contact@lepotager.org">contact@lepotager.org</a>. <a href="https://app.lepotager.org/mentions-legales.html">Mentions légales</a>.</p><p class="demo-privacy">* Champs obligatoires.</p>'
+            .'<div class="demo-actions"><button type="submit" class="btn">Envoyer ma demande</button><a class="btn secondary" href="'.$e($back).'">Annuler</a></div></form>';
     }else{
-        echo '<div class="demo-actions"><a class="btn secondary" href="/demonstration.php">Ouvrir de nouveau le formulaire</a><a href="/professionnels/">Retour à la présentation</a></div>';
+        echo '<div class="demo-actions"><a class="btn secondary" href="/demonstration.php?interest='.$e($interest).'">Ouvrir de nouveau le formulaire</a><a href="'.$e($back).'">Retour à la présentation</a></div>';
     }
     echo '</div></main></body></html>';
     exit;
@@ -219,7 +239,7 @@ try{
     $previous=$_SESSION['demo_receipts'][$hash]??null;
     if(is_array($previous)&&($previous['at']??0)>=time()-DEMO_TOKEN_TTL){
         if(($previous['state']??'')==='sent')
-            demo_respond(['ok'=>true,'receipt'=>$previous['receipt'],'message'=>'Merci ! Votre demande a bien été transmise. Nous vous recontacterons par e-mail.']);
+            demo_respond(['ok'=>true,'receipt'=>$previous['receipt'],'interest'=>demo_interest($previous['interest']??null),'message'=>$previous['message']??'Merci ! Votre demande a bien été transmise. Nous vous recontacterons par e-mail.']);
         if(($previous['state']??'')==='sending')demo_error('L’envoi est déjà en cours ou son résultat n’a pas encore été confirmé. Ne soumettez pas une nouvelle demande immédiatement.',409);
         demo_error('Le précédent envoi n’a pas été confirmé. Vous pouvez recharger le formulaire et réessayer si nécessaire.',503,true);
     }
@@ -238,7 +258,8 @@ try{
     }
     $receipt=bin2hex(random_bytes(6));
     // Persist the attempt before SMTP. Replays of the same token cannot send again.
-    $_SESSION['demo_receipts'][$hash]=['at'=>time(),'state'=>'sending','receipt'=>$receipt];
+    $copy=demo_intent_copy($data['interest']);
+    $_SESSION['demo_receipts'][$hash]=['at'=>time(),'state'=>'sending','receipt'=>$receipt,'interest'=>$data['interest'],'message'=>$copy['success']];
     unset($_SESSION['demo_token'],$_SESSION['demo_token_at']);
     if(!session_write_close())throw new RuntimeException('Unable to reserve the request');
     $sent=false;
@@ -248,7 +269,7 @@ try{
         if(isset($_SESSION['demo_receipts'][$hash]))$_SESSION['demo_receipts'][$hash]['state']=$sent?'sent':'failed';
     }catch(Throwable $e){error_log('[resosoin-demo] receipt update unavailable');}
     if(!$sent)demo_error('L’envoi n’a pas pu être confirmé. Vous pouvez nous contacter à contact@lepotager.org ou recharger le formulaire et réessayer.',503,true,$data);
-    demo_respond(['ok'=>true,'receipt'=>$receipt,'message'=>'Merci ! Votre demande a bien été transmise. Nous vous recontacterons par e-mail pour convenir d’une démonstration.']);
+    demo_respond(['ok'=>true,'receipt'=>$receipt,'interest'=>$data['interest'],'message'=>$copy['success']]);
 }catch(Throwable $e){
     error_log('[resosoin-demo] form unavailable');
     demo_respond(['ok'=>false,'message'=>'Le formulaire est temporairement indisponible. Réessayez plus tard ou contactez contact@lepotager.org.'],503);

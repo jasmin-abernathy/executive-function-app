@@ -45,9 +45,15 @@ for path in ['index.html','professionnels/index.html']:
     html=open(os.path.join(root,path),encoding='utf-8').read()
     assert '<dialog id="demo-dialog"' in html
     assert 'action="/demonstration.php" method="post"' in html
-    assert 'data-demo-open' in html and '/assets/demo-form.js?v=20261203-demo1' in html
+    assert 'data-demo-open' in html and '/assets/demo-form.js?v=20261204-contact1' in html
     assert 'name="token"' in html and 'name="email"' in html
     assert 'mailto:contact@lepotager.org?subject=R%C3%A9soSoin%20-%20Cabinet%20pilote' not in html
+home=open(os.path.join(root,'index.html'),encoding='utf-8').read()
+for intent in ['collecte','relais']:
+    assert 'href="/demonstration.php?interest='+intent+'" data-demo-open data-demo-interest="'+intent+'"' in home
+    assert '<option value="'+intent+'">' in home
+assert 'Ces liens ouvrent votre messagerie' not in home
+assert 'mailto:contact@lepotager.org?subject=' not in home
 assert "form-action 'self'" in open(os.path.join(root,'.htaccess'),encoding='utf-8').read()
 print('Validation HTML/SEO/XML/PNG/formulaire OK')
 PY

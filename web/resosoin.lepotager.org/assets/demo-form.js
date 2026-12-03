@@ -9,6 +9,23 @@
   const done=document.querySelector('#demo-done');
   const submit=form.querySelector('button[type="submit"]');
   const token=form.elements.namedItem('token');
+  const interest=form.elements.namedItem('interest');
+  const title=document.querySelector('#demo-title');
+  const intro=document.querySelector('#demo-intro');
+  const intents={
+    demo:['Demander une démonstration','Découvrez le prototype lors d’un échange à distance, sans engagement et uniquement sur des données fictives.'],
+    pilot:['Manifester mon intérêt pour un pilote','Indiquez vos coordonnées pour échanger sur un futur pilote, sans engagement ni donnée de santé.'],
+    collecte:['Être informé de la collecte','Laissez vos coordonnées pour être informé du lancement de la campagne de financement participatif, sans paiement ni engagement.'],
+    relais:['Relayer le projet','Laissez vos coordonnées pour que nous puissions vous transmettre les informations utiles pour relayer RésoSoin.']
+  };
+  function updateIntent(){
+    const key=Object.hasOwn(intents,interest.value)?interest.value:'demo';
+    const copy=intents[key];
+    title.textContent=copy[0];
+    intro.textContent=copy[1];
+    fallback.href='/demonstration.php?interest='+encodeURIComponent(key);
+  }
+  interest.addEventListener('change',updateIntent);
   let opener=null,loading=false,sending=false,completed=false,sequence=0;
   function showMessage(message,state=''){
     feedback.textContent=message;
@@ -39,7 +56,9 @@
       event.preventDefault();opener=link;
       if(completed){form.reset();token.value='';completed=false;}
       form.hidden=false;done.hidden=true;
-      form.elements.namedItem('interest').value=link.dataset.demoInterest==='pilot'?'pilot':'demo';
+      const requested=link.dataset.demoInterest||'demo';
+      interest.value=Array.from(interest.options).some(option=>option.value===requested)?requested:'demo';
+      updateIntent();
       form.elements.namedItem('name').focus({preventScroll:true});
       if(!token.value)void loadToken();
       else{submit.disabled=false;showMessage('');}
@@ -64,7 +83,7 @@
       const result=await response.json();
       if(response.ok&&result.ok&&result.receipt){
         completed=true;form.hidden=true;done.hidden=false;token.value='';
-        showMessage('Merci ! Votre demande a bien été transmise. Nous vous recontacterons par e-mail pour convenir d’une démonstration.','success');
+        showMessage(typeof result.message==='string'?result.message:'Merci ! Votre demande a bien été transmise.','success');
         done.focus();
       }else{
         showMessage(result.message||'La demande n’a pas pu être transmise. Réessayez dans quelques instants.','error');
