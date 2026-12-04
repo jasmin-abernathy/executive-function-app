@@ -38,7 +38,12 @@ try{
         const result=await page.evaluate(()=>{
           const cards=[...document.querySelectorAll('.visio-offers article')].map(e=>e.getBoundingClientRect());
           const links=[...document.querySelectorAll('.visio-offers .button,.visio-actions .button,.visio-eye')].map(e=>e.getBoundingClientRect());
-          return {width:document.documentElement.clientWidth,scroll:document.documentElement.scrollWidth,
+          const width=document.documentElement.clientWidth;
+          const overflowing=[...document.querySelectorAll('body *')].filter(e=>{
+            const b=e.getBoundingClientRect();
+            return b.width>0&&b.height>0&&(b.right>width+1||b.left< -1)&&getComputedStyle(e).visibility!=='hidden';
+          }).slice(0,15).map(e=>({tag:e.tagName,classes:e.getAttribute('class'),right:Math.round(e.getBoundingClientRect().right),left:Math.round(e.getBoundingClientRect().left)}));
+          return {width,scroll:document.documentElement.scrollWidth,overflowing,
             cards:cards.map(a=>({w:a.width,h:a.height})),
             overlap:cards.some((a,i)=>cards.slice(i+1).some(b=>a.left<b.right-1&&a.right>b.left+1&&a.top<b.bottom-1&&a.bottom>b.top+1)),
             small:links.some(a=>a.height<44||a.width<44)};

@@ -159,3 +159,13 @@
 @media(max-width:540px){.visio-offers{grid-template-columns:minmax(0,1fr)}.visio-actions .button{width:100%}.visio-detail .site-header .header-inner{flex-wrap:wrap;gap:8px;padding-block:10px}.visio-detail .detail-header-actions{width:100%;justify-content:space-between;margin-left:0}.visio-contact{padding:18px}}
 
 .visio-detail .button{white-space:normal;text-align:center;overflow-wrap:anywhere;max-width:100%}.visio-detail .visio-values span{overflow-wrap:anywhere}.visio-detail .visio-contact a{overflow-wrap:anywhere}
+
+/* Allow grid and flex children to shrink to the available viewport, including
+   the larger accessible type scale. Keep overflow visible for diagnostics. */
+.visio-detail .visio-hero>div,.visio-detail .visio-values>span,.visio-detail .footer-grid>div,.visio-detail .detail-header-actions{min-width:0}
+.visio-detail main,.visio-detail .site-footer{overflow-wrap:anywhere}
+.visio-detail .visio-preview-grid>div{width:100%;max-width:100%}
+.visio-detail .visio-preview-controls span{min-width:0;max-width:100%;overflow-wrap:anywhere}
+.visio-detail .footer-grid{grid-template-columns:minmax(0,1fr) minmax(0,auto)}
+@media(max-width:760px){.visio-detail .visio-hero,.visio-detail .footer-grid{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:540px){.visio-detail .visio-preview-grid>div{aspect-ratio:auto;min-height:120px}.visio-detail .visio-preview-top{min-width:0}.visio-detail .visio-hero h1{overflow-wrap:anywhere}.visio-detail .site-header .brand{max-width:100%;min-width:0}.visio-detail .detail-header-actions{max-width:100%;flex-wrap:wrap}}

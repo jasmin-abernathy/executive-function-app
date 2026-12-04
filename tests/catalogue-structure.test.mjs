@@ -157,7 +157,7 @@ assert.ok(read('adhd-app/.htaccess').includes('sql|sqlite3?|db')&&read('adhd-app
 for(const path of ['projets/dendrila-visio/index.html','en/projects/dendrila-visio/index.html']){
   const html=read(path);
   const url='https://app.lepotager.org/'+path.replace('index.html','');
-  assert.ok(html.includes('href="'+url+'"')&&html.includes('visio-offers')&&html.includes('20261204-visio2'));
+  assert.ok(html.includes('href="'+url+'"')&&html.includes('visio-offers')&&html.includes('20261204-visio3'));
   assert.ok(html.includes('Coturn')&&html.includes('Cloudflare')&&html.includes('mailto:contact@lepotager.org?subject='));
   assert.ok(html.includes(path.startsWith('en/')?'€150':'150 €')&&html.includes(path.startsWith('en/')?'€15':'15 €')&&html.includes(path.startsWith('en/')?'€25':'25 €'));
   assert.ok(!html.includes('href="https://github.com/jasmin-abernathy/dendrila-visio"'));
