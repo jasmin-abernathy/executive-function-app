@@ -233,4 +233,16 @@
     <xhtml:link rel="alternate" hreflang="fr" href="https://app.lepotager.org/projets/vevak/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://app.lepotager.org/en/projects/vevak/"/>
   </url>
+  <url>
+    <loc>https://app.lepotager.org/projets/dendrila-visio/</loc>
+    <lastmod>2026-12-04</lastmod>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://app.lepotager.org/projets/dendrila-visio/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://app.lepotager.org/en/projects/dendrila-visio/"/>
+  </url>
+  <url>
+    <loc>https://app.lepotager.org/en/projects/dendrila-visio/</loc>
+    <lastmod>2026-12-04</lastmod>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://app.lepotager.org/projets/dendrila-visio/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://app.lepotager.org/en/projects/dendrila-visio/"/>
+  </url>
 </urlset>

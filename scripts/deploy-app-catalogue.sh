@@ -34,7 +34,7 @@ printf 'Révision GitHub : %s\nDossier cible : %s\n' "$SHA" "$LIVE"
 TMP="$(mktemp -d)"
 trap 'rm -rf "$TMP"' EXIT
 
-FILES=(index.html en/index.html assets/style.css assets/app.js assets/project-detail.css sitemap.xml adhd-app/.htaccess adhd-app/v2/index.php)
+FILES=(index.html en/index.html assets/style.css assets/app.js assets/project-detail.css accessibility.js sitemap.xml adhd-app/.htaccess adhd-app/v2/index.php)
 [[ -f "$LIVE/adhd-app/v2/index.php" && ! -L "$LIVE/adhd-app/v2/index.php" ]] || fail "Point d’entrée existant du questionnaire non identifié."
 PAGES=()
 git -C "$REPO" ls-tree -r --name-only origin/main -- "$SRC/projets" "$SRC/en/projects" > "$TMP/pages-list.txt" || fail "Liste des fiches Git indisponible."
@@ -44,7 +44,7 @@ while IFS= read -r path; do
     projets/*/index.html|en/projects/*/index.html) PAGES+=("$rel");;
   esac
 done < "$TMP/pages-list.txt"
-[[ "${#PAGES[@]}" -eq 38 ]] || fail "38 fiches attendues dans Git, ${#PAGES[@]} trouvées."
+[[ "${#PAGES[@]}" -eq 40 ]] || fail "40 fiches attendues dans Git, ${#PAGES[@]} trouvées."
 FILES+=("${PAGES[@]}")
 # Fiches historiques ciblées uniquement : jamais de suppression globale.
 RETIRED_PAGES=("projets/sans-effort/index.html" "en/projects/sans-effort/index.html" "projets/communication-libre/index.html" "en/projects/communication-libre/index.html")
@@ -67,6 +67,7 @@ for lang in index.html en/index.html; do
   grep -Fq 'data-project-filter="wordpress"' "$TMP/staging/$lang" || fail "Filtre WordPress absent: $lang"
   grep -Fq 'data-project-group="sites"' "$TMP/staging/$lang" || fail "Section Gestion de sites absente: $lang"
   grep -Fq 'Dendrila Forms' "$TMP/staging/$lang" || fail "Dendrila Forms absent: $lang"
+  grep -Fq 'Dendrila Visio' "$TMP/staging/$lang" || fail "Dendrila Visio absent: $lang"
   grep -Fq 'Livraison Commune' "$TMP/staging/$lang" || fail "Livraison Commune absente: $lang"
   grep -Fq 'simplex-chat/' "$TMP/staging/$lang" || fail "Contributions SimpleX absentes: $lang"
   if grep -Fq 'Communication libre' "$TMP/staging/$lang"; then fail "Ancien projet Communication libre encore affiché : $lang"; fi

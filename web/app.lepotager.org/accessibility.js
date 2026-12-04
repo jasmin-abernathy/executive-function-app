@@ -12,7 +12,9 @@
   const apply = (enabled) => {
     document.documentElement.dataset.appAccessible = String(enabled);
     toggle.setAttribute('aria-pressed', String(enabled));
-    toggle.textContent = enabled ? labels[lang].enabled : labels[lang].disabled;
+    const label = enabled ? labels[lang].enabled : labels[lang].disabled;
+    if (toggle.querySelector('svg')) { toggle.setAttribute('aria-label', label); toggle.title = label; }
+    else toggle.textContent = label;
   };
 
   let saved = false;

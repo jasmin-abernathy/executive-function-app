@@ -116,3 +116,44 @@
 .verger-detail .verger-stage-grid p{margin:0;line-height:1.65}
 @media(max-width:850px){.verger-detail .verger-stage-grid{grid-template-columns:1fr}}
 @media(max-width:450px){.verger-detail .verger-nav-preview{gap:4px}.verger-detail .verger-nav-preview span{font-size:.75rem;padding-inline:3px;min-height:48px}}
+
+/* Dendrila Visio: dedicated product page; no catalogue-card layout leakage. */
+.visio-detail .visio-hero{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:clamp(24px,5vw,64px);align-items:center}
+.visio-hero h1{font:500 clamp(2.5rem,5vw,4.6rem)/1.08 Georgia,serif;letter-spacing:-.04em;margin:12px 0}
+.visio-tagline{font:600 clamp(1.45rem,3vw,2.1rem)/1.2 Georgia,serif;color:var(--green);margin:12px 0}
+.visio-actions{display:flex;flex-wrap:wrap;gap:12px;margin:22px 0 12px}
+.visio-availability{font-size:.9rem;color:#526459;line-height:1.55}
+.visio-preview{background:#173d2b;color:#fff;border-radius:20px;padding:clamp(14px,3vw,28px);min-width:0}
+.visio-preview-top{display:flex;align-items:center;gap:8px;font-size:.85rem;font-weight:700;flex-wrap:wrap}
+.visio-preview-top>span:last-child{margin-left:auto}
+.visio-live-dot{width:9px;height:9px;border-radius:50%;background:#a5d8a2}
+.visio-preview-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:16px 0 12px}
+.visio-preview-grid>div{min-width:0;min-height:120px;aspect-ratio:3/4;background:#28543d;border-radius:10px;display:grid;place-items:center;position:relative;padding:16px 8px 36px}
+.visio-preview-grid svg{width:min(90%,100px);height:auto}
+.visio-preview-grid span{position:absolute;bottom:10px;left:10px;font-size:.8rem}
+.visio-preview-grid b{position:absolute;top:8px;right:8px;background:#ffb84d;border-radius:50%;color:#36230c;width:24px;height:24px;display:grid;place-items:center;font-size:.8rem}
+.visio-preview-controls{display:flex;flex-wrap:wrap;gap:6px}
+.visio-preview-controls span{font-size:.75rem;padding:7px 9px;border-radius:7px;background:#d3ebda;color:#204e3f}
+.visio-preview-controls span:first-child{background:#fbe2e2;color:#8e2929}
+.visio-preview>p{font-size:.75rem;color:#e3ede6;margin:12px 0 0}
+.visio-values{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:30px 0;padding:16px 0;border-block:1px solid var(--line)}
+.visio-values span{font-size:.9rem;font-weight:750;color:#173d2b;padding:6px 10px 6px 18px;position:relative}
+.visio-values span::before{content:"";position:absolute;width:7px;height:7px;border-radius:50%;background:#36794b;left:1px;top:14px}
+.visio-detail .visio-offers-section{max-width:none;scroll-margin-top:90px}
+.visio-offers{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin:24px 0}
+.visio-offers article{background:#fff;border:1px solid var(--line);border-radius:16px;padding:20px;min-width:0;display:flex;flex-direction:column}
+.visio-offers article.visio-offer-highlight{border:2px solid #36794b}
+.visio-offers h3{font-size:1.12rem;line-height:1.35;color:#173d2b;margin:0 0 18px;overflow-wrap:anywhere}
+.visio-offers .visio-price{font-size:2rem;color:#173d2b;font-weight:800;line-height:1.12;margin:0 0 12px}
+.visio-price small{display:block;font-size:.8rem;line-height:1.5;color:#53645b;font-weight:600;margin-top:8px}
+.visio-offers article>p:not(.visio-price){font-size:.94rem;flex:1}
+.visio-offers .button{width:100%;margin-top:12px;font-size:.87rem;white-space:normal;text-align:center;min-height:44px}
+.visio-faq{border-top:1px solid var(--line);padding:10px 0}
+.visio-faq summary{font-weight:750;cursor:pointer;min-height:44px;padding:10px 0}
+.visio-contact{padding:24px;background:#edf5ef;border:1px solid var(--line);border-radius:16px}
+.visio-detail .visio-eye{display:inline-grid;place-items:center;width:44px;height:44px;padding:0;flex-shrink:0;color:#173d2b;overflow:visible}
+.visio-detail .visio-eye::before{content:none!important;display:none!important}
+.visio-detail .visio-eye[aria-pressed=true]{background:#173d2b;color:white}
+@media(max-width:1000px){.visio-offers{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:760px){.visio-detail .visio-hero{grid-template-columns:1fr}.visio-values{grid-template-columns:repeat(2,minmax(0,1fr))}.visio-preview-grid>div{aspect-ratio:4/3}}
+@media(max-width:540px){.visio-offers{grid-template-columns:minmax(0,1fr)}.visio-actions .button{width:100%}.visio-detail .site-header .header-inner{flex-wrap:wrap;gap:8px;padding-block:10px}.visio-detail .detail-header-actions{width:100%;justify-content:space-between;margin-left:0}.visio-contact{padding:18px}}
