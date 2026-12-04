@@ -131,7 +131,7 @@
 .visio-preview-grid>div{min-width:0;min-height:120px;aspect-ratio:3/4;background:#28543d;border-radius:10px;display:grid;place-items:center;position:relative;padding:16px 8px 36px}
 .visio-preview-grid svg{width:min(90%,100px);height:auto}
 .visio-preview-grid span{position:absolute;bottom:10px;left:10px;font-size:.8rem}
-.visio-preview-grid b{position:absolute;top:8px;right:8px;background:#ffb84d;border-radius:50%;color:#36230c;width:24px;height:24px;display:grid;place-items:center;font-size:.8rem}
+.visio-preview-grid b{position:absolute;top:8px;right:8px;background:#ffb84d;border-radius:50%;color:#36230c;width:12px;height:12px;box-shadow:0 0 0 2px #fff}
 .visio-preview-controls{display:flex;flex-wrap:wrap;gap:6px}
 .visio-preview-controls span{font-size:.75rem;padding:7px 9px;border-radius:7px;background:#d3ebda;color:#204e3f}
 .visio-preview-controls span:first-child{background:#fbe2e2;color:#8e2929}
@@ -157,3 +157,5 @@
 @media(max-width:1000px){.visio-offers{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:760px){.visio-detail .visio-hero{grid-template-columns:1fr}.visio-values{grid-template-columns:repeat(2,minmax(0,1fr))}.visio-preview-grid>div{aspect-ratio:4/3}}
 @media(max-width:540px){.visio-offers{grid-template-columns:minmax(0,1fr)}.visio-actions .button{width:100%}.visio-detail .site-header .header-inner{flex-wrap:wrap;gap:8px;padding-block:10px}.visio-detail .detail-header-actions{width:100%;justify-content:space-between;margin-left:0}.visio-contact{padding:18px}}
+
+.visio-detail .button{white-space:normal;text-align:center;overflow-wrap:anywhere;max-width:100%}.visio-detail .visio-values span{overflow-wrap:anywhere}.visio-detail .visio-contact a{overflow-wrap:anywhere}

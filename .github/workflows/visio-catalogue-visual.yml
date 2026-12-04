@@ -1,0 +1,35 @@
+name: Visio catalogue visual check
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'web/app.lepotager.org/projets/dendrila-visio/**'
+      - 'web/app.lepotager.org/en/projects/dendrila-visio/**'
+      - 'web/app.lepotager.org/assets/project-detail.css'
+      - 'web/app.lepotager.org/accessibility.js'
+      - 'tests/visio-catalogue-browser.mjs'
+      - '.github/workflows/visio-catalogue-visual.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: visio-catalogue-visual-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  visual:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm install --no-save --ignore-scripts playwright@1.57.0
+      - run: npx playwright install --with-deps chromium
+      - run: node tests/visio-catalogue-browser.mjs
+      - uses: actions/upload-artifact@v7.0.2
+        if: always()
+        with:
+          name: visio-catalogue-screens
+          path: test-results/visio/
+          retention-days: 7

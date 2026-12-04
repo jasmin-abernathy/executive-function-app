@@ -1,5 +1,9 @@
 # Catalogue public du Verger — publication
 
+## Mise à jour du 4 décembre 2026 — Dendrila Visio
+
+Le catalogue comporte désormais **20 cartes FR/EN, 40 fiches et cinq applis web** (familles 7/3/5/5). Les fiches Dendrila Visio présentent un pilote et quatre offres envisagées (gratuit après publication, 150 € installation, 15 €/mois hébergé et 25 €/mois professionnel), sans paiement ni disponibilité commerciale garantie. Les boutons ouvrent un e-mail prérempli vers contact@lepotager.org. Le relais indépendant français et la publication du code restent des objectifs ; pas de revendication de certification. Le script de déploiement inclut les 40 fiches et accessibility.js ; conserver les autres fichiers et données. Les chiffres ci-dessous décrivent les états historiques du catalogue.
+
 Le catalogue est composé de deux accueils HTML, 38 fiches détaillées FR/EN et de ressources CSS/JS. Les cartes VeVak, RésoSoin, Librairie universelle et Atelier EPUB pointent vers leurs sites officiels. Dendrila Privacy renvoie vers sa fiche FR/EN enrichie de trois cartes : gratuit, Studio (prototype multi-sites avancé, prix envisagé 99 €/an pour 10 sites), Agence (fonctions encore à développer, prix envisagé 199 €/an pour 50 sites). Aucune offre Solo, aucune souscription active. Les pages indiquent les liens de demandes GitHub et de support WordPress.org.
 
 ## Diagnostic et synchronisation o2switch
