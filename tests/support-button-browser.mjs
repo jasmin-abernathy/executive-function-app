@@ -28,13 +28,15 @@ for(const prefix of ['projets','en/projects']){
     localPages.push('/'+prefix+'/'+name+'/');
   }
 }
-const targets=live?[
+const appOnly=process.argv.includes('--app-only');
+const liveTargets=[
   ['app','https://app.lepotager.org/soutenir/'],
   ['vevak','https://vevak.lepotager.org/soutenir/'],
   ['vevak-en','https://vevak.lepotager.org/en/support/'],
   ['advarp','https://www.advarp.org/soutenir.php'],
   ['advarp-2027','https://2027.advarp.org/soutenir/'],
-]:localPages.map(path=>['app',origin+path]);
+];
+const targets=live?(appOnly?liveTargets.slice(0,1):liveTargets):localPages.map(path=>['app',origin+path]);
 const strictFailures=[],otherFailures=[];
 let checked=0,measurements=0;
 try{
@@ -106,4 +108,5 @@ try{
   }
   console.log('BUTTON_AUDIT '+JSON.stringify({live,checked,measurements,strictFailures,otherFailures}));
   assert.equal(strictFailures.length,0,'Critical support buttons must pass contrast and layout checks');
+  if(!live)assert.equal(otherFailures.length,0,'Catalogue buttons must not overflow or fail contrast');
 }finally{await browser.close();await new Promise(r=>server.close(r));}

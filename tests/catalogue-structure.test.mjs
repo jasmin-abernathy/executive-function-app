@@ -58,7 +58,7 @@ for(const lang of ['fr','en']){
     assert.equal(cards.filter(c=>c[1]===category).length,number,lang+' : mauvais nombre de projets '+category);
   }
   assert.ok(home.includes('Dendrila Accessibility Assistant'),lang+' : dernier plugin manquant');
-  assert.ok(home.includes('/assets/style.css?v=20261010-families1'),lang+' : CSS pas actualisé');
+  assert.ok(home.includes('/assets/style.css?v=20261207-button-contrast2'),lang+' : CSS pas actualisé');
   assert.ok(home.includes('/assets/app.js?v=20261010-families1'),lang+' : JS pas actualisé');
 }
 const js=read('assets/app.js');

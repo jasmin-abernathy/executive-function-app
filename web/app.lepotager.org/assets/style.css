@@ -818,3 +818,16 @@ button, a { -webkit-tap-highlight-color: transparent; }
   .project-groups { gap: 38px; }
   .project-filter { min-height: 46px; }
 }
+
+/* Keep long action labels inside a narrow viewport, including enlarged accessible text. */
+@media (max-width:720px) {
+  .hero-grid, .participation-grid {grid-template-columns:minmax(0,1fr);}
+  .hero-grid > *, .participation-grid > *, .research-signup, .research-field {min-width:0;}
+  .hero-actions, .participation-actions {min-width:0;max-width:100%;}
+  .hero-actions .button, .participation-actions .button, .research-submit {
+    min-width:0;max-width:100%;white-space:normal;overflow-wrap:anywhere;text-align:center;
+  }
+  .research-form {grid-template-columns:minmax(0,1fr);}
+  .research-field input {min-width:0;max-width:100%;}
+  .hero h1, .participation-grid h2 {overflow-wrap:anywhere;}
+}

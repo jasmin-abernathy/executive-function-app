@@ -31,7 +31,7 @@ jobs:
       - run: npm install --no-save --ignore-scripts playwright@1.57.0
       - run: npx playwright install --with-deps chromium
       - run: node tests/support-button-browser.mjs
-      - run: node tests/support-button-browser.mjs --live
+      - run: node tests/support-button-browser.mjs --live --app-only
         if: always()
         continue-on-error: true
       - run: node tests/visio-catalogue-browser.mjs
