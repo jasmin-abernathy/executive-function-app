@@ -7,6 +7,10 @@ on:
       - 'web/app.lepotager.org/en/projects/dendrila-visio/**'
       - 'web/app.lepotager.org/assets/project-detail.css'
       - 'web/app.lepotager.org/accessibility.js'
+      - 'web/app.lepotager.org/accessibility.css'
+      - 'web/app.lepotager.org/assets/style.css'
+      - 'web/app.lepotager.org/soutenir/**'
+      - 'tests/support-button-browser.mjs'
       - 'tests/visio-catalogue-browser.mjs'
       - '.github/workflows/visio-catalogue-visual.yml'
   workflow_dispatch:
@@ -26,10 +30,16 @@ jobs:
           node-version: '22'
       - run: npm install --no-save --ignore-scripts playwright@1.57.0
       - run: npx playwright install --with-deps chromium
+      - run: node tests/support-button-browser.mjs
+      - run: node tests/support-button-browser.mjs --live
+        if: always()
+        continue-on-error: true
       - run: node tests/visio-catalogue-browser.mjs
       - uses: actions/upload-artifact@v7.0.2
         if: always()
         with:
           name: visio-catalogue-screens
-          path: test-results/visio/
+          path: |
+            test-results/visio/
+            test-results/buttons/
           retention-days: 7

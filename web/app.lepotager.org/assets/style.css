@@ -431,7 +431,10 @@ button, a { -webkit-tap-highlight-color: transparent; }
 .legal-card h3 { margin: 30px 0 8px; font-size: 1rem; }
 .legal-card p { color: #4f5a52; }
 .legal-card p:last-child { margin-bottom: 0; }
-.legal-card a { color: var(--green); text-underline-offset: 4px; }
+/* Keep the foreground of button variants; prose links only. */
+.legal-card a:not(.button) { color: var(--green); text-underline-offset: 4px; }
+.legal-card .button { max-width:100%; text-align:center; white-space:normal; overflow-wrap:anywhere; }
+.legal-card .button:focus-visible { outline:3px solid #005fcc; outline-offset:3px; }
 .legal-details { margin: 0; display: grid; }
 .legal-details > div { display: grid; grid-template-columns: minmax(180px, .75fr) minmax(0, 1.25fr); gap: 20px; border-top: 1px solid var(--line); padding: 14px 0; }
 .legal-details dt { color: #737d76; font-size: .82rem; font-weight: 750; }
