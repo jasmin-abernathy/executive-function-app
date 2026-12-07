@@ -34,7 +34,7 @@ printf 'Révision GitHub : %s\nDossier cible : %s\n' "$SHA" "$LIVE"
 TMP="$(mktemp -d)"
 trap 'rm -rf "$TMP"' EXIT
 
-FILES=(index.html en/index.html mentions-legales.html en/legal-notice.html assets/style.css assets/app.js assets/project-detail.css accessibility.js sitemap.xml adhd-app/.htaccess adhd-app/v2/index.php)
+FILES=(index.html en/index.html mentions-legales.html en/legal-notice.html assets/style.css assets/app.js assets/project-detail.css accessibility.js sitemap.xml adhd-app/.htaccess adhd-app/v2/index.php soutenir/index.html soutenir/paiement.php)
 [[ -f "$LIVE/adhd-app/v2/index.php" && ! -L "$LIVE/adhd-app/v2/index.php" ]] || fail "Point d’entrée existant du questionnaire non identifié."
 PAGES=()
 git -C "$REPO" ls-tree -r --name-only origin/main -- "$SRC/projets" "$SRC/en/projects" > "$TMP/pages-list.txt" || fail "Liste des fiches Git indisponible."
@@ -60,6 +60,9 @@ for rel in "${FILES[@]}"; do
   [[ "$safe_target" == "$LIVE/"* ]] || fail "Chemin ou lien symbolique dangereux: $rel"
   [[ ! -L "$live_target" ]] || fail "Fichier cible en lien symbolique: $rel"
 done
+
+grep -Fq 'href="https://revolut.me/jasumino"' "$TMP/staging/soutenir/index.html" || fail "Bouton de contribution Revolut absent."
+if grep -Eq 'payment_intents|product_paypal.*start' "$TMP/staging/soutenir/paiement.php"; then fail "Ancien formulaire de contribution encore actif."; fi
 
 grep -Fq 'class="project-card-link"' "$TMP/staging/index.html" || fail "L'accueil FR Git ne contient pas les cartes cliquables."
 grep -Fq 'class="project-card-link"' "$TMP/staging/en/index.html" || fail "L'accueil EN Git ne contient pas les cartes cliquables."
@@ -161,7 +164,7 @@ fi
 # Normaliser UNIQUEMENT les chemins statiques explicitement suivis ici.
 fix_public_permissions() {
   local rel target parent
-  for rel in en projets en/projects; do
+  for rel in en projets en/projects soutenir; do
     target="$LIVE/$rel"
     [[ -d "$target" && ! -L "$target" ]] || fail "Répertoire de catalogue inattendu : $rel"
     chmod 0755 "$target"
