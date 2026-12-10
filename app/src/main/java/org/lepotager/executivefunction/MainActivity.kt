@@ -36,6 +36,7 @@ import org.lepotager.executivefunction.ui.CheckInDialog
 import org.lepotager.executivefunction.ui.FocusScreen
 import org.lepotager.executivefunction.ui.FocusStartDialog
 import org.lepotager.executivefunction.ui.HomeScreen
+import org.lepotager.executivefunction.ui.OverloadSupportDialog
 import org.lepotager.executivefunction.ui.ResumeScreen
 import org.lepotager.executivefunction.ui.theme.ExecutiveFunctionTheme
 
@@ -50,6 +51,7 @@ class MainActivity : ComponentActivity() {
     private var pauseAfterMinutes by mutableStateOf(25)
     private var waitingForOverlayPermission = false
     private var showCheckIn by mutableStateOf(false)
+    private var showOverload by mutableStateOf(false)
     private var miniWindow by mutableStateOf(false)
     private var requestedTask by mutableStateOf<String?>(null)
     private var showQuickNote by mutableStateOf(false)
@@ -96,6 +98,7 @@ class MainActivity : ComponentActivity() {
             returnToMiniWindow = it.getBoolean("return_to_pip")
             showIntro = it.getBoolean("show_intro")
             showCheckIn = it.getBoolean("show_check_in")
+            showOverload = it.getBoolean("show_overload")
             drawRequest = it.getInt("draw_request")
             waitingForOverlayPermission = it.getBoolean("waiting_overlay")
         }
@@ -154,11 +157,13 @@ class MainActivity : ComponentActivity() {
                     sharedText,
                     pendingStart,
                     introSeen,
+                    showOverload,
                 ) {
                     if (
                         !snapshot.loading && !introSeen && snapshot.activeFocus == null &&
                         !externalCapture && !showQuickNote && sharedText == null && !miniWindow &&
-                        requestedTask == null && requestedWorkspaceTask == null && pendingStart == null
+                        requestedTask == null && requestedWorkspaceTask == null && pendingStart == null &&
+                        !showOverload
                     ) {
                         showCheckIn = false
                         showIntro = true
@@ -294,7 +299,8 @@ class MainActivity : ComponentActivity() {
                                 snapshot.activeFocus?.session?.status == FocusStatus.RUNNING && !showHomeDuringFocus -> FocusScreen(
                                     activeFocus = requireNotNull(snapshot.activeFocus),
                                     onHome = { showHomeDuringFocus = true },
-                                    modalBlocked = externalCapture || showQuickNote || pendingStart != null || pendingCapture != null,
+                                    onOverload = { showOverload = true },
+                                    modalBlocked = externalCapture || showQuickNote || showOverload || pendingStart != null || pendingCapture != null,
                                     onJournal = { startActivity(Intent(this@MainActivity, JournalActivity::class.java).putExtra("task",snapshot.activeFocus?.task?.id)) },
                                     onNote = { showQuickNote = true },
                                     onMini = ::enterMiniWindow,
@@ -313,6 +319,8 @@ class MainActivity : ComponentActivity() {
                                     activeFocus = requireNotNull(snapshot.activeFocus),
                                     onResume = viewModel::resume,
                                     onPostpone = viewModel::postpone,
+                                    onQuickNote = { showQuickNote = true },
+                                    onOverload = { showOverload = true },
                                 )
 
                                 else -> org.lepotager.executivefunction.ui.WorkspaceHome(
@@ -347,7 +355,9 @@ class MainActivity : ComponentActivity() {
                                     recentTaskId = snapshot.recentPostponedTaskId,
                                     onHelp = { refreshPreferences(); showCheckIn=false; showIntro=true },
                                     onJournal = { startActivity(Intent(this@MainActivity, JournalActivity::class.java)) },
+                                    onRoutines = { startActivity(Intent(this@MainActivity, RoutineActivity::class.java)) },
                                     onCheckIn = { showCheckIn = true },
+                                    onOverload = { showOverload = true },
                                     drawEnabled = drawEnabled,
                                     pauseSuggestionsEnabled = pauseSuggestionsEnabled,
                                     pauseAfterMinutes = pauseAfterMinutes,
@@ -366,6 +376,20 @@ class MainActivity : ComponentActivity() {
                         }
                     }
 
+                    if (
+                        showOverload && !snapshot.loading && !miniWindow && !showIntro &&
+                        !externalCapture && !showQuickNote && sharedText == null &&
+                        pendingStart == null && pendingCapture == null
+                    ) {
+                        OverloadSupportDialog(
+                            hasRunningFocus = snapshot.activeFocus?.session?.status == FocusStatus.RUNNING,
+                            onKeepPlace = {
+                                showHomeDuringFocus = false
+                                viewModel.interrupt(null)
+                            },
+                            onDismiss = { showOverload = false },
+                        )
+                    }
                     if (error != null) {
                         ErrorDialog(onDismiss = viewModel::clearError)
                     }
@@ -382,6 +406,9 @@ class MainActivity : ComponentActivity() {
 
     override fun onResume() {
         super.onResume()
+        // Re-arm locally queued reminders after a permission change or a missed alarm.
+        // The receiver performs database access off the UI thread.
+        sendBroadcast(Intent(this, TaskReminderReceiver::class.java).setAction("restore"))
         viewModel.reload()
         refreshPreferences()
         miniWindow = isInPictureInPictureMode
@@ -410,7 +437,7 @@ class MainActivity : ComponentActivity() {
     override fun onUserLeaveHint() {
         super.onUserLeaveHint()
         if(!waitingForOverlayPermission && !showQuickNote && !externalCapture &&
-            !showIntro && viewModel.pendingStart.value == null && requestedTask == null &&
+            !showIntro && !showOverload && viewModel.pendingStart.value == null && requestedTask == null &&
             appPreferences().getBoolean("auto_pip",false)) enterMiniWindow()
     }
 
@@ -453,6 +480,7 @@ class MainActivity : ComponentActivity() {
         outState.putBoolean("return_to_pip", returnToMiniWindow)
         outState.putBoolean("show_intro", showIntro)
         outState.putBoolean("show_check_in", showCheckIn)
+        outState.putBoolean("show_overload", showOverload)
         outState.putInt("draw_request", drawRequest)
         outState.putBoolean("waiting_overlay", waitingForOverlayPermission)
         super.onSaveInstanceState(outState)
@@ -502,6 +530,7 @@ class MainActivity : ComponentActivity() {
             "capture" -> { externalCapture=true; showCheckIn=false }
             "pip_note" -> { showQuickNote=true; returnToMiniWindow=true; showCheckIn=false }
             "check_in" -> { showCheckIn=true; showIntro=false }
+            "overload" -> { showOverload=true; showCheckIn=false; showIntro=false }
             "draw" -> drawRequest+=1
         }
         intent?.removeExtra("requested_task")
@@ -646,3 +675,4 @@ class MainActivity : ComponentActivity() {
         const val KEY_PREFER_LEARNED = "prefer_learned_duration"
     }
 }
+

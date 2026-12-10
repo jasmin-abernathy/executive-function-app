@@ -32,6 +32,7 @@ class HomeModesTest {
         onStart: (String) -> Unit = {},
         onCustom: (String) -> Unit = {},
         onCheckIn: () -> Unit = {},
+        onRoutines: () -> Unit = {},
         onEditTask: (String) -> Unit = {},
     ) {
         compose.setContent {
@@ -39,6 +40,7 @@ class HomeModesTest {
                 HomeScreen(
                     tasks = tasks,
                     onCheckIn = onCheckIn,
+                    onRoutines = onRoutines,
                     onEditTask = onEditTask,
                     drawEnabled = false,
                     pauseSuggestionsEnabled = true,
@@ -82,7 +84,7 @@ class HomeModesTest {
         val checkInBounds = compose.onNodeWithTag("home-check-in").fetchSemanticsNode().boundsInRoot
         val taskBounds = compose.onNodeWithTag("home-add-task").fetchSemanticsNode().boundsInRoot
         val noteBounds = compose.onNodeWithTag("home-add-note").fetchSemanticsNode().boundsInRoot
-        assertTrue(checkInBounds.bottom <= taskBounds.top)
+        assertTrue(taskBounds.bottom <= checkInBounds.top)
         assertTrue(kotlin.math.abs(taskBounds.top - noteBounds.top) < 5f)
         assertTrue(taskBounds.right <= noteBounds.left)
         compose.onNodeWithTag("home-add-task").performClick()
@@ -91,6 +93,13 @@ class HomeModesTest {
             assertEquals(1, taskOpened)
             assertEquals(1, noteOpened)
         }
+    }
+
+    @Test fun routinesRemainAccessibleWithoutOpeningOtherTools() {
+        var opened = 0
+        render(onRoutines = { opened++ })
+        compose.onNodeWithTag("home-open-routines").performClick()
+        compose.runOnIdle { assertEquals(1, opened) }
     }
 
     @Test fun compactHomeOpensTheCurrentTaskStepsWithoutStartingItsTimer() {
