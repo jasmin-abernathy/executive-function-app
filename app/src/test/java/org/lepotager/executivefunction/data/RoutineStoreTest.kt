@@ -83,7 +83,9 @@ class RoutineStoreTest {
         var db = AppDatabase(context)
         try {
             val id = FocusRepository(db, Dispatchers.Unconfined).capture("Ancienne tâche")
-            RoutineStore.tables.reversed().forEach { db.writableDatabase.execSQL("DROP TABLE " + it) }
+            (RoutineStore.tables + RegulationCardStore.tables + CompanionWorldStore.tables).reversed().forEach {
+                db.writableDatabase.execSQL("DROP TABLE " + it)
+            }
             db.writableDatabase.version = 6
             db.close()
             db = AppDatabase(context)
