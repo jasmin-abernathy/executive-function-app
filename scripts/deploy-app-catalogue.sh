@@ -75,7 +75,7 @@ grep -Fq 'class="project-card-link"' "$TMP/staging/en/index.html" || fail "L'acc
 for lang in index.html en/index.html; do
   grep -Fq 'data-project-filter="wordpress"' "$TMP/staging/$lang" || fail "Filtre WordPress absent: $lang"
   grep -Fq 'data-project-group="sites"' "$TMP/staging/$lang" || fail "Section Gestion de sites absente: $lang"
-  grep -Fq 'Scrabble Scores FR' "$TMP/staging/$lang" || fail "Scrabble Scores FR absent: $lang"
+  [[ "$(grep -Fc '<h3>Scrabble Scores</h3>' "$TMP/staging/$lang")" -eq 1 ]] || fail "Carte unique Scrabble Scores absente: $lang"
   grep -Fq 'Dendrila Forms' "$TMP/staging/$lang" || fail "Dendrila Forms absent: $lang"
   grep -Fq 'Dendrila Visio' "$TMP/staging/$lang" || fail "Dendrila Visio absent: $lang"
   grep -Fq 'Livraison Commune' "$TMP/staging/$lang" || fail "Livraison Commune absente: $lang"
