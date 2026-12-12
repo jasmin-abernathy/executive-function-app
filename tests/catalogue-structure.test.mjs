@@ -173,3 +173,13 @@ const apk=readFileSync(join(base,'downloads/scrabble-scores-fr/Scrabble-Scores-F
 
 for (const prefix of ['projets/','en/projects/']) { const html=read(prefix+'scrabble-scores-en/index.html'); assert.ok(html.includes('href="/downloads/scrabble-scores-en/Scrabble-Scores-EN.apk"')); assert.ok(html.includes('CSW24')); }
 const enApk=readFileSync(join(base,'downloads/scrabble-scores-en/Scrabble-Scores-EN.apk')); assert.equal(enApk.subarray(0,2).toString(),'PK');
+
+// Scrabble editions: language switch selects the matching edition; a separate visible link selects the other app.
+for (const prefix of ['projets/','en/projects/']) for (const edition of ['fr','en']) {
+ const html=read(prefix+'scrabble-scores-'+edition+'/index.html');
+ assert.ok(html.includes('data-language="fr" href="/projets/scrabble-scores-fr/"'));
+ assert.ok(html.includes('data-language="en" href="/en/projects/scrabble-scores-en/"'));
+ const other=edition==='en'?'fr':'en';
+ assert.ok(html.includes('href="/'+prefix+'scrabble-scores-'+other+'/"'));
+ assert.ok(html.includes('<h1>Scrabble Scores '+edition.toUpperCase()+'</h1>'));
+}
