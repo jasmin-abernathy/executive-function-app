@@ -44,8 +44,8 @@ while IFS= read -r path; do
     projets/*/index.html|en/projects/*/index.html) PAGES+=("$rel");;
   esac
 done < "$TMP/pages-list.txt"
-[[ "${#PAGES[@]}" -eq 40 ]] || fail "40 fiches attendues dans Git, ${#PAGES[@]} trouvées."
-FILES+=("${PAGES[@]}")
+[[ "${#PAGES[@]}" -eq 42 ]] || fail "42 fiches attendues dans Git, ${#PAGES[@]} trouvées."
+FILES+=(downloads/scrabble-scores-fr/Scrabble-Scores-FR.apk downloads/scrabble-scores-fr/SHA256SUMS.txt downloads/scrabble-scores-fr/release.json downloads/scrabble-scores-fr/.htaccess "${PAGES[@]}")
 # Fiches historiques ciblées uniquement : jamais de suppression globale.
 RETIRED_PAGES=("projets/sans-effort/index.html" "en/projects/sans-effort/index.html" "projets/communication-libre/index.html" "en/projects/communication-libre/index.html")
 
@@ -61,6 +61,10 @@ for rel in "${FILES[@]}"; do
   [[ ! -L "$live_target" ]] || fail "Fichier cible en lien symbolique: $rel"
 done
 
+# Keep the last signed distribution intact if integrity verification fails.
+(cd "$TMP/staging/downloads/scrabble-scores-fr" && sha256sum -c SHA256SUMS.txt) || fail "APK Scrabble : contrôle SHA-256 échoué."
+ grep -Fq 'b4a0d8efffecee9ec1a8a432f9c8ca97e8d8d7cf14e448053ec058700a3c5d62' "$TMP/staging/downloads/scrabble-scores-fr/release.json" || fail "Certificat de distribution inattendu."
+
 grep -Fq 'href="https://revolut.me/jasumino"' "$TMP/staging/soutenir/index.html" || fail "Bouton de contribution Revolut absent."
 if grep -Eq 'payment_intents|product_paypal.*start' "$TMP/staging/soutenir/paiement.php"; then fail "Ancien formulaire de contribution encore actif."; fi
 
@@ -69,6 +73,7 @@ grep -Fq 'class="project-card-link"' "$TMP/staging/en/index.html" || fail "L'acc
 for lang in index.html en/index.html; do
   grep -Fq 'data-project-filter="wordpress"' "$TMP/staging/$lang" || fail "Filtre WordPress absent: $lang"
   grep -Fq 'data-project-group="sites"' "$TMP/staging/$lang" || fail "Section Gestion de sites absente: $lang"
+  grep -Fq 'Scrabble Scores FR' "$TMP/staging/$lang" || fail "Scrabble Scores FR absent: $lang"
   grep -Fq 'Dendrila Forms' "$TMP/staging/$lang" || fail "Dendrila Forms absent: $lang"
   grep -Fq 'Dendrila Visio' "$TMP/staging/$lang" || fail "Dendrila Visio absent: $lang"
   grep -Fq 'Livraison Commune' "$TMP/staging/$lang" || fail "Livraison Commune absente: $lang"
@@ -164,7 +169,7 @@ fi
 # Normaliser UNIQUEMENT les chemins statiques explicitement suivis ici.
 fix_public_permissions() {
   local rel target parent
-  for rel in en projets en/projects soutenir; do
+  for rel in en projets en/projects soutenir downloads downloads/scrabble-scores-fr; do
     target="$LIVE/$rel"
     [[ -d "$target" && ! -L "$target" ]] || fail "Répertoire de catalogue inattendu : $rel"
     chmod 0755 "$target"

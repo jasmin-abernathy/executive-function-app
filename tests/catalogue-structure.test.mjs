@@ -11,12 +11,12 @@ const external = new Map([
   ['librairie-universelle','https://librairie.lepotager.org/'],
   ['atelier-epub','https://epub-gen.lepotager.org/'],
 ]);
-const slugs = ['vevak','fonctions-executives','resosoin','resilience-vault','dendrila-cms','mon-manager-web','simplex-chat','verger-associations','atelier-epub','librairie-universelle','dendrila-privacy','livraison-commune','dendrila-forms','dendrila-simple-edit','dendrila-forms-wordpress','dendrila-form-sentinel','dendrila-accessibility-assistant','dendrila-age-assurance','dendrila-monitor','dendrila-visio'];
+const slugs = ['vevak','fonctions-executives','resosoin','resilience-vault','dendrila-cms','mon-manager-web','simplex-chat','verger-associations','atelier-epub','librairie-universelle','dendrila-privacy','livraison-commune','dendrila-forms','dendrila-simple-edit','dendrila-forms-wordpress','dendrila-form-sentinel','dendrila-accessibility-assistant','dendrila-age-assurance','dendrila-monitor','dendrila-visio','scrabble-scores-fr'];
 const types = {
   'dendrila-privacy':'wordpress',
   'dendrila-cms':'sites','mon-manager-web':'sites','resosoin':'sites',
   'vevak':'applications','fonctions-executives':'applications','resilience-vault':'applications',
-  'simplex-chat':'applications','verger-associations':'applications','atelier-epub':'webapps','librairie-universelle':'webapps','livraison-commune':'webapps','dendrila-forms':'webapps','dendrila-simple-edit':'wordpress','dendrila-forms-wordpress':'wordpress','dendrila-form-sentinel':'wordpress','dendrila-accessibility-assistant':'wordpress','dendrila-age-assurance':'wordpress','dendrila-monitor':'wordpress','dendrila-visio':'webapps'
+  'simplex-chat':'applications','verger-associations':'applications','atelier-epub':'webapps','librairie-universelle':'webapps','livraison-commune':'webapps','dendrila-forms':'webapps','dendrila-simple-edit':'wordpress','dendrila-forms-wordpress':'wordpress','dendrila-form-sentinel':'wordpress','dendrila-accessibility-assistant':'wordpress','dendrila-age-assurance':'wordpress','dendrila-monitor':'wordpress','dendrila-visio':'webapps','scrabble-scores-fr':'applications'
 };
 const categories = ['wordpress','sites','applications','webapps'];
 for(const lang of ['fr','en']){
@@ -25,7 +25,7 @@ for(const lang of ['fr','en']){
   const sections=[...home.matchAll(/<section class="project-group" data-project-group="([^"]+)"/g)].map(m=>m[1]);
   assert.deepEqual(sections,categories,lang+' : quatre sections attendues');
   const cards=[...home.matchAll(/<article class="project-card[^\"]*" data-project-category="([^"]+)">([\s\S]*?)<\/article>/g)];
-  assert.equal(cards.length,20,lang+' : vingt cartes requises');
+  assert.equal(cards.length,21,lang+' : vingt et une cartes requises');
   assert.ok(!home.includes('data-project-categories='),lang+' : anciens tags thématiques');
   assert.ok(!home.includes('sans-effort'),lang+' : projet retiré du catalogue');
   assert.ok(!home.includes('class="project-tags"'),lang+' : anciennes étiquettes');
@@ -37,7 +37,7 @@ for(const lang of ['fr','en']){
     assert.ok(href,lang+' : carte sans lien');
     return {category:m[1],href:href[1]};
   });
-  assert.equal(new Set(destinations.map(x=>x.href)).size,20,lang+' : destinations dupliquées');
+  assert.equal(new Set(destinations.map(x=>x.href)).size,21,lang+' : destinations dupliquées');
   for(const slug of slugs){
     const wanted=external.get(slug)||prefix+slug+'/';
     assert.ok(destinations.some(x=>x.href===wanted&&x.category===types[slug]),lang+' : mauvaise famille ou destination pour '+slug);
@@ -52,9 +52,9 @@ for(const lang of ['fr','en']){
   assert.ok(home.includes('data-project-filter="webapps"'),lang+' : filtre Applis web manquant');
   assert.ok(home.includes('data-project-group="webapps"'),lang+' : rubrique Applis web manquante');
   assert.ok(home.includes('https://epub-gen.lepotager.org/'),lang+' : accès direct au générateur EPUB manquant');
-  assert.ok(home.includes(lang==='fr'?'APK Android en test':'Android APK in testing'),lang+' : Verger Associations non actualisé');
+  assert.ok(home.includes(lang==='fr'?'Pilote signé · validé par les utilisateurs':'Signed pilot · user-tested'),lang+' : Verger Associations non actualisé');
   assert.equal(cards.filter(c=>c[1]==='wordpress').length,7,lang+' : sept projets WordPress attendus');
-  for(const [category,number] of [['sites',3],['applications',5],['webapps',5]]){
+  for(const [category,number] of [['sites',3],['applications',6],['webapps',5]]){
     assert.equal(cards.filter(c=>c[1]===category).length,number,lang+' : mauvais nombre de projets '+category);
   }
   assert.ok(home.includes('Dendrila Accessibility Assistant'),lang+' : dernier plugin manquant');
@@ -101,9 +101,9 @@ for(const lang of ['fr','en']){
   for(const slug of webApps) assert.ok(read(prefix+slug+'/index.html').includes('class="detail-category">'+webLabel+'</p>'), lang+' : fiche appli web mal classée '+slug);
   assert.ok(read(prefix+'verger-associations/index.html').includes('class="detail-category">Applications</p>'),lang+' : PWA Verger Associations mal classée');
   const verger=read(prefix+'verger-associations/index.html');
-  assert.ok(verger.includes('2026-11-20'),lang+' : date Verger obsolète');
+  assert.ok(verger.includes('2026-12-12'),lang+' : date Verger obsolète');
   assert.ok(verger.includes('SimpleX') && verger.includes('DNS TXT'),lang+' : nouvelles fonctions Verger absentes');
-  assert.ok(verger.includes('verger-stage-grid') && verger.includes('verger-nav-preview'),lang+' : présentation des avancées Verger absente');
+  assert.ok(verger.includes('verger-download.php') && verger.includes('verger-nav-preview'),lang+' : présentation des avancées Verger absente');
   assert.ok(verger.includes('https://github.com/jasmin-abernathy/verger-associations/tree/work/verger-consultations-simplex-20261105'),lang+' : suivi du prototype Verger absent');
   const epub=read(prefix+'atelier-epub/index.html');
   assert.ok(epub.includes('href="https://epub-gen.lepotager.org/"'),lang+' : lien vers le site EPUB absent de la fiche');
@@ -142,7 +142,7 @@ for(const slug of ['dendrila-form-sentinel','dendrila-age-assurance','dendrila-m
 assert.ok(read('projets/dendrila-form-sentinel/index.html').includes('Aucun test de soumission réelle'), 'Form Sentinel : limite sur la livraison absente');
 assert.ok(read('projets/dendrila-accessibility-assistant/index.html').includes('100 %'), 'Accessibility Assistant : ambiguïté de progression');
 assert.ok(read('projets/dendrila-forms-wordpress/index.html').includes('cache partagé'), 'Dendrila Forms : avertissement cache absent');
-console.log('OK : 20 cartes par langue, 40 fiches, catégories 7/3/5/5, contributions SimpleX et six nouveaux plugins WordPress.');
+console.log('OK : 21 cartes par langue, 42 fiches, catégories 7/3/6/5, contributions SimpleX et six nouveaux plugins WordPress.');
 
 for (const prefix of ['projets/', 'en/projects/']) {
   const page = read(prefix + 'dendrila-simple-edit/index.html');
@@ -166,3 +166,6 @@ for(const path of ['projets/dendrila-visio/index.html','en/projects/dendrila-vis
 }
 assert.ok(read('accessibility.js').includes("toggle.querySelector('svg')"));
 assert.ok(detailCss.includes('.visio-offers{grid-template-columns:minmax(0,1fr)}'));
+
+for (const prefix of ['projets/','en/projects/']) { const html=read(prefix+'scrabble-scores-fr/index.html'); assert.ok(html.includes('href="/downloads/scrabble-scores-fr/Scrabble-Scores-FR.apk"')); assert.ok(html.includes('ODS 9')); }
+const apk=readFileSync(join(base,'downloads/scrabble-scores-fr/Scrabble-Scores-FR.apk')); assert.equal(apk.subarray(0,2).toString(),'PK');

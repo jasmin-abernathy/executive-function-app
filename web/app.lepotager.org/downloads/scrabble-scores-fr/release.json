@@ -1,0 +1,9 @@
+{
+  "version": "0.1.4",
+  "versionCode": 5,
+  "applicationId": "org.lepotager.scrabblescores.fr.app",
+  "sha256": "f18fe1a49e76425d21d2a0f7c4c274e34303c1a5f74635cf53ca7eb8de122e8b",
+  "certificateSha256": "b4a0d8efffecee9ec1a8a432f9c8ca97e8d8d7cf14e448053ec058700a3c5d62",
+  "bytes": 37698,
+  "sourceCommit": "315ac37bfd37eb21cd61970cc32caf362e007274"
+}
