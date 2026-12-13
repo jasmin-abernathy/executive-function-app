@@ -34,7 +34,7 @@ printf 'Révision GitHub : %s\nDossier cible : %s\n' "$SHA" "$LIVE"
 TMP="$(mktemp -d)"
 trap 'rm -rf "$TMP"' EXIT
 
-FILES=(index.html en/index.html mentions-legales.html en/legal-notice.html assets/style.css assets/app.js assets/project-detail.css accessibility.js sitemap.xml adhd-app/.htaccess adhd-app/v2/index.php soutenir/index.html soutenir/paiement.php)
+FILES=(index.html en/index.html mentions-legales.html en/legal-notice.html assets/style.css assets/app.js assets/apk-version.js apk-release.php assets/project-detail.css accessibility.js sitemap.xml adhd-app/.htaccess adhd-app/v2/index.php soutenir/index.html soutenir/paiement.php)
 [[ -f "$LIVE/adhd-app/v2/index.php" && ! -L "$LIVE/adhd-app/v2/index.php" ]] || fail "Point d’entrée existant du questionnaire non identifié."
 PAGES=()
 git -C "$REPO" ls-tree -r --name-only origin/main -- "$SRC/projets" "$SRC/en/projects" > "$TMP/pages-list.txt" || fail "Liste des fiches Git indisponible."
@@ -107,6 +107,11 @@ for rel in "${PAGES[@]}"; do
 done
 if command -v node >/dev/null; then
   node --check "$TMP/staging/assets/app.js" >/dev/null || fail "JavaScript du catalogue invalide."
+  node --check "$TMP/staging/assets/apk-version.js" >/dev/null || fail "JavaScript des versions APK invalide."
+fi
+
+if command -v php >/dev/null; then
+  php -l "$TMP/staging/apk-release.php" >/dev/null || fail "Point de version APK invalide."
 fi
 
 RETIRED_EXISTING=()

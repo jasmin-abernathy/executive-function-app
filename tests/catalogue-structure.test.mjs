@@ -185,3 +185,15 @@ for (const prefix of ['projets/','en/projects/']) for (const edition of ['fr','e
  assert.ok(html.includes('href="/'+prefix+'scrabble-scores-'+other+'/"'));
  assert.ok(html.includes('<h1>Scrabble Scores '+edition.toUpperCase()+'</h1>'));
 }
+
+// Every catalogue page with a published APK declares its version source.
+for(const prefix of ['projets/', 'en/projects/']) {
+ for(const slug of ['dendrila-visio','verger-associations','mon-manager-web','vevak','scrabble-scores-fr','scrabble-scores-en']) {
+  const page=read(prefix+slug+'/index.html');
+  assert.ok(page.includes('data-apk-version="'+slug+'"'),slug+' : version APK absente');
+  assert.ok(page.includes('/assets/apk-version.js'),slug+' : version non dynamique');
+ }
+ const visio=read(prefix+'dendrila-visio/index.html');
+ assert.ok(visio.includes('data-apk-link="dendrila-visio"')&&visio.includes('/apk-release.php?app=dendrila-visio&amp;download=1'));
+}
+assert.ok(read('assets/apk-version.js').includes('/apk-release.php?app='));
