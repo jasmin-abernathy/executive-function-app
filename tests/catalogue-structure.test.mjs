@@ -26,7 +26,7 @@ for(const lang of ['fr','en']){
   assert.deepEqual(sections,categories,lang+' : quatre sections attendues');
   const cards=[...home.matchAll(/<article class="project-card[^\"]*" data-project-category="([^"]+)">([\s\S]*?)<\/article>/g)];
   assert.equal(cards.length,21,lang+' : vingt et une cartes requises');
-  assert.equal(cards.filter(c=>c[2].includes('<h3>Scrabble Scores</h3>')).length,1,lang+' : une seule carte Scrabble Scores');
+  assert.equal(cards.filter(c=>c[2].includes('<h3>LettroScore</h3>')).length,1,lang+' : une seule carte LettroScore');
   assert.ok(!home.includes('data-project-categories='),lang+' : anciens tags thématiques');
   assert.ok(!home.includes('sans-effort'),lang+' : projet retiré du catalogue');
   assert.ok(!home.includes('class="project-tags"'),lang+' : anciennes étiquettes');
@@ -176,14 +176,16 @@ const apk=readFileSync(join(base,'downloads/scrabble-scores-fr/Scrabble-Scores-F
 for (const prefix of ['projets/','en/projects/']) { const html=read(prefix+'scrabble-scores-en/index.html'); assert.ok(html.includes('href="/downloads/scrabble-scores-en/Scrabble-Scores-EN.apk"')); assert.ok(html.includes('CSW24')); }
 const enApk=readFileSync(join(base,'downloads/scrabble-scores-en/Scrabble-Scores-EN.apk')); assert.equal(enApk.subarray(0,2).toString(),'PK');
 
-// Scrabble editions: language switch selects the matching edition; a separate visible link selects the other app.
+// LettroScore editions: language switch selects the matching edition; a separate visible link selects the other app.
 for (const prefix of ['projets/','en/projects/']) for (const edition of ['fr','en']) {
  const html=read(prefix+'scrabble-scores-'+edition+'/index.html');
  assert.ok(html.includes('data-language="fr" href="/projets/scrabble-scores-fr/"'));
  assert.ok(html.includes('data-language="en" href="/en/projects/scrabble-scores-en/"'));
  const other=edition==='en'?'fr':'en';
  assert.ok(html.includes('href="/'+prefix+'scrabble-scores-'+other+'/"'));
- assert.ok(html.includes('<h1>Scrabble Scores '+edition.toUpperCase()+'</h1>'));
+ assert.ok(html.includes('<h1>LettroScore '+edition.toUpperCase()+'</h1>'));
+ assert.ok(html.includes('Scrabble Scores') && html.includes('LettroScore'), 'historique du nom visible');
+ assert.ok(html.includes('download="LettroScore-'+edition.toUpperCase()+'.apk"'));
 }
 
 // Every catalogue page with a published APK declares its version source.

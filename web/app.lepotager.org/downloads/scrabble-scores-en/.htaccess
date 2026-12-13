@@ -4,6 +4,6 @@ AddType application/vnd.android.package-archive .apk
     Header set Cache-Control "no-cache"
   </FilesMatch>
   <Files "Scrabble-Scores-EN.apk">
-    Header set Content-Disposition "attachment; filename=Scrabble-Scores-EN.apk"
+    Header set Content-Disposition "attachment; filename=LettroScore-EN.apk"
   </Files>
 </IfModule>
