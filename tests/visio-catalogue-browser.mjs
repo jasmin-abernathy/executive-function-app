@@ -7,7 +7,12 @@ const root=resolve('web/app.lepotager.org');
 const types={'.html':'text/html; charset=utf-8','.css':'text/css; charset=utf-8','.js':'text/javascript; charset=utf-8','.svg':'image/svg+xml'};
 const server=createServer((req,res)=>{
   try{
-    let pathname=decodeURIComponent(new URL(req.url,'http://localhost').pathname);
+    const requested=new URL(req.url,'http://localhost');
+    let pathname=decodeURIComponent(requested.pathname);
+    if(pathname==='/apk-release.php'&&requested.searchParams.get('app')==='dendrila-visio'){
+      res.writeHead(200,{'Content-Type':'application/json; charset=utf-8'});
+      res.end(JSON.stringify({available:true,version:'0.1.0',url:'https://github.com/jasmin-abernathy/dendrila-visio/releases/download/android-v0.1.0-test/dendrila-visio.apk',stale:false}));return;
+    }
     if(pathname.endsWith('/'))pathname+='index.html';
     const file=resolve(root,'.'+pathname);
     if(!file.startsWith(root+sep)||!Object.hasOwn(types,extname(file))||!statSync(file).isFile())throw Error('not found');
@@ -26,6 +31,8 @@ try{
     page.on('response',r=>{if(r.status()>=400&&r.url().startsWith(origin))failures.push(r.url());});
     await page.goto(origin+prefix+'dendrila-visio/',{waitUntil:'networkidle'});
     assert.equal(await page.locator('h1').textContent(),'Dendrila Visio');
+    assert.equal(await page.locator('[data-apk-version="dendrila-visio"]').textContent(),'0.1.0');
+    for(const link of await page.locator('[data-apk-link="dendrila-visio"]').all())assert.equal(await link.getAttribute('href'),'https://github.com/jasmin-abernathy/dendrila-visio/releases/download/android-v0.1.0-test/dendrila-visio.apk');
     const toggle=page.locator('.visio-eye');
     assert.equal(await toggle.locator('svg').count(),1);
     assert.equal(await page.locator('.visio-offers article').count(),4);
@@ -55,7 +62,9 @@ try{
     await toggle.click();
     assert.equal(await toggle.locator('svg').count(),1);
     const faq=page.locator('.visio-faq').first();await faq.locator('summary').click();assert.equal(await faq.evaluate(d=>d.open),true);
-    for(const link of await page.locator('.visio-offers a').all())assert.match(await link.getAttribute('href'),/^mailto:contact@lepotager\.org\?subject=/);
+    const offerLinks=await page.locator('.visio-offers a').all();
+    assert.equal(await offerLinks[0].getAttribute('href'),'/downloads/dendrila-visio/dendrila-visio-install.zip');
+    for(const link of offerLinks.slice(1))assert.match(await link.getAttribute('href'),/^mailto:contact@lepotager\.org\?subject=/);
     assert.deepEqual(errors,[]);assert.deepEqual(failures,[]);
     await page.close();
   }
