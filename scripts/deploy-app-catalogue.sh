@@ -62,9 +62,9 @@ for rel in "${FILES[@]}"; do
 done
 
 # Keep the last signed distribution intact if integrity verification fails.
-(cd "$TMP/staging/downloads/scrabble-scores-en" && sha256sum -c SHA256SUMS.txt) || fail "APK Scrabble EN : contrôle SHA-256 échoué."
+(cd "$TMP/staging/downloads/scrabble-scores-en" && sha256sum -c SHA256SUMS.txt) || fail "APK LettroScore EN : contrôle SHA-256 échoué."
 grep -Fq '7bb6f3f2b0de8c6ba462d6d3e592a24209edbbf63acd2fe1593b54b3d1f315a9' "$TMP/staging/downloads/scrabble-scores-en/release.json" || fail "Certificat EN inattendu."
-(cd "$TMP/staging/downloads/scrabble-scores-fr" && sha256sum -c SHA256SUMS.txt) || fail "APK Scrabble : contrôle SHA-256 échoué."
+(cd "$TMP/staging/downloads/scrabble-scores-fr" && sha256sum -c SHA256SUMS.txt) || fail "APK LettroScore FR : contrôle SHA-256 échoué."
  grep -Fq 'b4a0d8efffecee9ec1a8a432f9c8ca97e8d8d7cf14e448053ec058700a3c5d62' "$TMP/staging/downloads/scrabble-scores-fr/release.json" || fail "Certificat de distribution inattendu."
 
 grep -Fq 'href="https://revolut.me/jasumino"' "$TMP/staging/soutenir/index.html" || fail "Bouton de contribution Revolut absent."
@@ -75,7 +75,7 @@ grep -Fq 'class="project-card-link"' "$TMP/staging/en/index.html" || fail "L'acc
 for lang in index.html en/index.html; do
   grep -Fq 'data-project-filter="wordpress"' "$TMP/staging/$lang" || fail "Filtre WordPress absent: $lang"
   grep -Fq 'data-project-group="sites"' "$TMP/staging/$lang" || fail "Section Gestion de sites absente: $lang"
-  [[ "$(grep -Fc '<h3>Scrabble Scores</h3>' "$TMP/staging/$lang")" -eq 1 ]] || fail "Carte unique Scrabble Scores absente: $lang"
+  [[ "$(grep -Fc '<h3>LettroScore</h3>' "$TMP/staging/$lang")" -eq 1 ]] || fail "Carte unique LettroScore absente: $lang"
   grep -Fq 'Dendrila Forms' "$TMP/staging/$lang" || fail "Dendrila Forms absent: $lang"
   grep -Fq 'Dendrila Visio' "$TMP/staging/$lang" || fail "Dendrila Visio absent: $lang"
   grep -Fq 'Livraison Commune' "$TMP/staging/$lang" || fail "Livraison Commune absente: $lang"
