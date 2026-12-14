@@ -1,11 +1,11 @@
 <!doctype html>
 <html lang="en">
 <head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#173d2b">
-<meta name="description" content="A local vault for backing up explicitly selected data and rapidly making local data inaccessible in an emergency situation.">
+<meta name="description" content="An Android vault for backing up selected data, recovering it after device loss or replacement, and eventually removing local copies on request.">
 <title>Resilience Vault: Local Android data safety vault | Le Verger</title>
 <link rel="canonical" href="https://app.lepotager.org/en/projects/resilience-vault/">
-<meta property="og:title" content="Resilience Vault: Local Android data safety vault"><meta property="og:description" content="A local vault for backing up explicitly selected data and rapidly making local data inaccessible in an emergency situation."><meta property="og:url" content="https://app.lepotager.org/en/projects/resilience-vault/"><meta property="og:type" content="article">
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebPage","@id":"https://app.lepotager.org/en/projects/resilience-vault/#webpage","url":"https://app.lepotager.org/en/projects/resilience-vault/","name":"Resilience Vault: Local Android data safety vault","description":"A local vault for backing up explicitly selected data and rapidly making local data inaccessible in an emergency situation.","inLanguage":"en"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://app.lepotager.org/en/"},{"@type":"ListItem","position":2,"name":"Resilience Vault","item":"https://app.lepotager.org/en/projects/resilience-vault/"}]}]}</script>
+<meta property="og:title" content="Resilience Vault: Local Android data safety vault"><meta property="og:description" content="An Android vault for backing up selected data, recovering it after device loss or replacement, and eventually removing local copies on request."><meta property="og:url" content="https://app.lepotager.org/en/projects/resilience-vault/"><meta property="og:type" content="article">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebPage","@id":"https://app.lepotager.org/en/projects/resilience-vault/#webpage","url":"https://app.lepotager.org/en/projects/resilience-vault/","name":"Resilience Vault: Local Android data safety vault","description":"An Android vault for backing up selected data, recovering it after device loss or replacement, and eventually removing local copies on request.","inLanguage":"en"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://app.lepotager.org/en/"},{"@type":"ListItem","position":2,"name":"Resilience Vault","item":"https://app.lepotager.org/en/projects/resilience-vault/"}]}]}</script>
 <link rel="alternate" hreflang="fr" href="https://app.lepotager.org/projets/resilience-vault/">
 <link rel="alternate" hreflang="en" href="https://app.lepotager.org/en/projects/resilience-vault/">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
@@ -21,19 +21,18 @@
 </div></div></header>
 <main id="contenu" class="detail-page"><div class="shell">
 <a class="detail-back" href="/en/#projets">← Back to all projects</a>
-<div class="detail-head"><div><p class="detail-category">Apps</p><h1>Resilience Vault</h1><p class="detail-lede">A local vault for backing up explicitly selected data and rapidly making local data inaccessible in an emergency situation.</p></div>
-<aside class="detail-facts"><dl><dt>Current stage</dt><dd>Security foundation · not released</dd>
-<dt>Platform</dt><dd>Android · public repository</dd><dt>Reviewed</dt><dd><time datetime="2026-10-09">9 October 2026</time></dd><dt>Available APK version</dt><dd>No public APK</dd></dl></aside></div>
-<section class="detail-section detail-usecase"><h2>Who is this for?</h2><p>For people who want to explicitly select files to protect locally and prepare personal data safeguards. Critical functions, including recovery and emergency protection, are not yet reliable enough for real-world safety use.</p></section>
-<section class="detail-section"><h2>What it does and what is planned</h2><ul><li>Explicit selection of local folders including Signal backups</li>
-<li>Telegram TDLib integration boundary and emergency action coordination</li>
-<li>Minimal Android permissions and isolated sensitive operations</li></ul></section>
-<section class="detail-section"><h2>Latest development</h2><p>Android foundation and local security coordination tests.</p></section>
-<section class="detail-section"><h2>Known limitations and next steps</h2><ul><li>No production remote backup or reliable emergency wipe exists yet.</li>
-<li>Cryptographic audit and cross-device recovery remain pending.</li>
-<li>The public repository does not yet have an open-source licence.</li></ul></section>
+<div class="detail-head"><div><p class="detail-category">Apps</p><h1>Resilience Vault</h1><p class="detail-lede">An Android vault for backing up selected data, recovering it after device loss or replacement, and eventually removing local copies on request.</p></div>
+<aside class="detail-facts"><dl><dt>Current stage</dt><dd>Prototype · not released</dd>
+<dt>Platform</dt><dd>Android · public repository</dd><dt>Reviewed</dt><dd><time datetime="2026-12-14">14 December 2026</time></dd><dt>Available APK version</dt><dd>No public APK</dd></dl></aside></div>
+<section class="detail-section detail-usecase"><h2>Who is this for?</h2><p>People who want control over their documents and messaging backups on Android, including when a phone is lost or replaced.</p></section>
+<section class="detail-section"><h2>What it does and what is planned</h2><ul><li>Selection of documents and local messaging backups, including Signal.</li>
+<li>Support for manual SimpleX exports and Telegram integration under development.</li>
+<li>Regular encrypted backups and recovery on another device: in development.</li>
+<li>On-demand removal of selected local data while retaining a backup with verified recovery: a project goal.</li></ul></section>
+<section class="detail-section"><h2>What funding can make possible</h2><p>The Verger × advarP campaign aims to fund completion of the vault, European hosting, security audits and testing on Android devices. <a href="https://www.advarp.org/verger-advarp.php">Learn about the campaign (French).</a></p></section>
+<section class="detail-section"><h2>Availability and limitations</h2><p>The prototype is not yet available for production use. Remote backups, recovery and local deletion need validation before they can be used with sensitive data. The repository is public, but it does not yet have an open-source licence.</p></section>
 <section class="detail-section"><h2>Learn more and participate</h2>
-<div class="detail-actions"><a href="https://github.com/jasmin-abernathy/resilience-vault">Dépôt public — code consultable <span aria-hidden="true">↗</span></a></div>
+<div class="detail-actions"><a href="https://github.com/jasmin-abernathy/resilience-vault">Public repository — view code <span aria-hidden="true">↗</span></a></div>
 <div class="detail-actions"><a href="mailto:contact@lepotager.org?subject=Resilience%20Vault">Ask about this project →</a></div></section>
 <section class="detail-section related-projects"><h2>Related projects</h2><ul><li><a href="/en/projects/vevak/">vevak</a></li><li><a href="/en/projects/simplex-chat/">simplex chat</a></li></ul></section>
 <a class="detail-back" href="/en/#projets">← Back to all projects</a>
