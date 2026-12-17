@@ -11,12 +11,12 @@ const external = new Map([
   ['librairie-universelle','https://librairie.lepotager.org/'],
   ['atelier-epub','https://epub-gen.lepotager.org/'],
 ]);
-const slugs = ['vevak','fonctions-executives','resosoin','resilience-vault','dendrila-cms','mon-manager-web','simplex-chat','verger-associations','atelier-epub','librairie-universelle','dendrila-privacy','livraison-commune','dendrila-forms','dendrila-simple-edit','dendrila-forms-wordpress','dendrila-form-sentinel','dendrila-accessibility-assistant','dendrila-age-assurance','dendrila-monitor','dendrila-visio','scrabble-scores'];
+const slugs = ['vevak','fonctions-executives','resosoin','resilience-vault','dendrila-cms','mon-manager-web','simplex-chat','verger-associations','atelier-epub','librairie-universelle','dendrila-privacy','livraison-commune','dendrila-forms','dendrila-simple-edit','dendrila-forms-wordpress','dendrila-form-sentinel','dendrila-accessibility-assistant','dendrila-age-assurance','dendrila-monitor','dendrila-visio','scrabble-scores','meds-mood'];
 const types = {
   'dendrila-privacy':'wordpress',
   'dendrila-cms':'sites','mon-manager-web':'sites','resosoin':'sites',
   'vevak':'applications','fonctions-executives':'applications','resilience-vault':'applications',
-  'simplex-chat':'applications','verger-associations':'applications','atelier-epub':'webapps','librairie-universelle':'webapps','livraison-commune':'webapps','dendrila-forms':'webapps','dendrila-simple-edit':'wordpress','dendrila-forms-wordpress':'wordpress','dendrila-form-sentinel':'wordpress','dendrila-accessibility-assistant':'wordpress','dendrila-age-assurance':'wordpress','dendrila-monitor':'wordpress','dendrila-visio':'webapps','scrabble-scores':'applications'
+  'simplex-chat':'applications','verger-associations':'applications','atelier-epub':'webapps','librairie-universelle':'webapps','livraison-commune':'webapps','dendrila-forms':'webapps','dendrila-simple-edit':'wordpress','dendrila-forms-wordpress':'wordpress','dendrila-form-sentinel':'wordpress','dendrila-accessibility-assistant':'wordpress','dendrila-age-assurance':'wordpress','dendrila-monitor':'wordpress','dendrila-visio':'webapps','scrabble-scores':'applications','meds-mood':'applications'
 };
 const categories = ['wordpress','sites','applications','webapps'];
 for(const lang of ['fr','en']){
@@ -25,7 +25,7 @@ for(const lang of ['fr','en']){
   const sections=[...home.matchAll(/<section class="project-group" data-project-group="([^"]+)"/g)].map(m=>m[1]);
   assert.deepEqual(sections,categories,lang+' : quatre sections attendues');
   const cards=[...home.matchAll(/<article class="project-card[^\"]*" data-project-category="([^"]+)">([\s\S]*?)<\/article>/g)];
-  assert.equal(cards.length,21,lang+' : vingt et une cartes requises');
+  assert.equal(cards.length,22,lang+' : vingt-deux cartes requises');
   assert.equal(cards.filter(c=>c[2].includes('<h3>LettroScore</h3>')).length,1,lang+' : une seule carte LettroScore');
   assert.ok(!home.includes('data-project-categories='),lang+' : anciens tags thématiques');
   assert.ok(!home.includes('sans-effort'),lang+' : projet retiré du catalogue');
@@ -38,7 +38,7 @@ for(const lang of ['fr','en']){
     assert.ok(href,lang+' : carte sans lien');
     return {category:m[1],href:href[1]};
   });
-  assert.equal(new Set(destinations.map(x=>x.href)).size,21,lang+' : destinations dupliquées');
+  assert.equal(new Set(destinations.map(x=>x.href)).size,22,lang+' : destinations dupliquées');
   for(const slug of slugs){
     const detailSlug=slug==='scrabble-scores'?'scrabble-scores-'+lang:slug;
     const wanted=external.get(slug)||prefix+detailSlug+'/';
@@ -56,7 +56,7 @@ for(const lang of ['fr','en']){
   assert.ok(home.includes('https://epub-gen.lepotager.org/'),lang+' : accès direct au générateur EPUB manquant');
   assert.ok(home.includes(lang==='fr'?'Pilote signé · validé par les utilisateurs':'Signed pilot · user-tested'),lang+' : Verger Associations non actualisé');
   assert.equal(cards.filter(c=>c[1]==='wordpress').length,7,lang+' : sept projets WordPress attendus');
-  for(const [category,number] of [['sites',3],['applications',6],['webapps',5]]){
+  for(const [category,number] of [['sites',3],['applications',7],['webapps',5]]){
     assert.equal(cards.filter(c=>c[1]===category).length,number,lang+' : mauvais nombre de projets '+category);
   }
   assert.ok(home.includes('Dendrila Accessibility Assistant'),lang+' : dernier plugin manquant');

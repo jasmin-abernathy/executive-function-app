@@ -1,0 +1,9 @@
+AddType application/vnd.android.package-archive .apk
+<IfModule mod_headers.c>
+  <FilesMatch "\.(apk|json|txt)$">
+    Header set Cache-Control "no-cache"
+  </FilesMatch>
+  <Files "Meds-Mood.apk">
+    Header set Content-Disposition "attachment; filename=Meds-Mood.apk"
+  </Files>
+</IfModule>

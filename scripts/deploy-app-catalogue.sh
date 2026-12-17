@@ -44,8 +44,8 @@ while IFS= read -r path; do
     projets/*/index.html|en/projects/*/index.html) PAGES+=("$rel");;
   esac
 done < "$TMP/pages-list.txt"
-[[ "${#PAGES[@]}" -eq 44 ]] || fail "44 fiches attendues dans Git, ${#PAGES[@]} trouvées."
-FILES+=(downloads/scrabble-scores-fr/Scrabble-Scores-FR.apk downloads/scrabble-scores-fr/SHA256SUMS.txt downloads/scrabble-scores-fr/release.json downloads/scrabble-scores-fr/.htaccess downloads/scrabble-scores-en/Scrabble-Scores-EN.apk downloads/scrabble-scores-en/SHA256SUMS.txt downloads/scrabble-scores-en/release.json downloads/scrabble-scores-en/.htaccess "${PAGES[@]}")
+[[ "${#PAGES[@]}" -eq 46 ]] || fail "46 fiches attendues dans Git, ${#PAGES[@]} trouvées."
+FILES+=(downloads/meds-mood/Meds-Mood.apk downloads/meds-mood/SHA256SUMS.txt downloads/meds-mood/release.json downloads/meds-mood/.htaccess downloads/scrabble-scores-fr/Scrabble-Scores-FR.apk downloads/scrabble-scores-fr/SHA256SUMS.txt downloads/scrabble-scores-fr/release.json downloads/scrabble-scores-fr/.htaccess downloads/scrabble-scores-en/Scrabble-Scores-EN.apk downloads/scrabble-scores-en/SHA256SUMS.txt downloads/scrabble-scores-en/release.json downloads/scrabble-scores-en/.htaccess "${PAGES[@]}")
 # Fiches historiques ciblées uniquement : jamais de suppression globale.
 RETIRED_PAGES=("projets/sans-effort/index.html" "en/projects/sans-effort/index.html" "projets/communication-libre/index.html" "en/projects/communication-libre/index.html")
 
@@ -62,6 +62,8 @@ for rel in "${FILES[@]}"; do
 done
 
 # Keep the last signed distribution intact if integrity verification fails.
+(cd "$TMP/staging/downloads/meds-mood" && sha256sum -c SHA256SUMS.txt) || fail "APK Meds & Mood : contrôle SHA-256 échoué."
+grep -Fq 'fb4d58075ef803889e2c07e10813412469c00bcf65ae609bb2faa85e07ddf24e' "$TMP/staging/downloads/meds-mood/release.json" || fail "Certificat Meds & Mood inattendu."
 (cd "$TMP/staging/downloads/scrabble-scores-en" && sha256sum -c SHA256SUMS.txt) || fail "APK LettroScore EN : contrôle SHA-256 échoué."
 grep -Fq '7bb6f3f2b0de8c6ba462d6d3e592a24209edbbf63acd2fe1593b54b3d1f315a9' "$TMP/staging/downloads/scrabble-scores-en/release.json" || fail "Certificat EN inattendu."
 (cd "$TMP/staging/downloads/scrabble-scores-fr" && sha256sum -c SHA256SUMS.txt) || fail "APK LettroScore FR : contrôle SHA-256 échoué."
@@ -176,7 +178,7 @@ fi
 # Normaliser UNIQUEMENT les chemins statiques explicitement suivis ici.
 fix_public_permissions() {
   local rel target parent
-  for rel in en projets en/projects soutenir downloads downloads/scrabble-scores-fr downloads/scrabble-scores-en; do
+  for rel in en projets en/projects soutenir downloads downloads/meds-mood downloads/scrabble-scores-fr downloads/scrabble-scores-en; do
     target="$LIVE/$rel"
     [[ -d "$target" && ! -L "$target" ]] || fail "Répertoire de catalogue inattendu : $rel"
     chmod 0755 "$target"

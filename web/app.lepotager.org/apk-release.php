@@ -8,6 +8,7 @@ const APK_SOURCES = [
     'vevak' => ['repo'=>'vevak','ttl'=>600],
 ];
 const APK_LOCAL = [
+    'meds-mood'=>'Meds-Mood.apk',
     'scrabble-scores-fr'=>'Scrabble-Scores-FR.apk',
     'scrabble-scores-en'=>'Scrabble-Scores-EN.apk',
 ];
