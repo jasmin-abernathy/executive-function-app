@@ -1,0 +1,9 @@
+{
+  "version": "0.1.0",
+  "versionCode": 2,
+  "applicationId": "org.lepotager.medsmood",
+  "sha256": "17108e649b464c815c88e0910608f8e540ccc67e1d2a3db97323c2057eb725ed",
+  "certificateSha256": "fb4d58075ef803889e2c07e10813412469c00bcf65ae609bb2faa85e07ddf24e",
+  "bytes": 63790545,
+  "sourceCommit": "37edbf20e0965b6f0d3e37d402b1f0019047a25c"
+}
