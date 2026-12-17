@@ -144,7 +144,7 @@ for(const slug of ['dendrila-form-sentinel','dendrila-age-assurance','dendrila-m
 assert.ok(read('projets/dendrila-form-sentinel/index.html').includes('Aucun test de soumission réelle'), 'Form Sentinel : limite sur la livraison absente');
 assert.ok(read('projets/dendrila-accessibility-assistant/index.html').includes('100 %'), 'Accessibility Assistant : ambiguïté de progression');
 assert.ok(read('projets/dendrila-forms-wordpress/index.html').includes('cache partagé'), 'Dendrila Forms : avertissement cache absent');
-console.log('OK : 21 cartes par langue, 44 fiches, catégories 7/3/6/5, contributions SimpleX et six nouveaux plugins WordPress.');
+console.log('OK : 22 cartes par langue, 46 fiches, catégories 7/3/7/5, contributions SimpleX et six nouveaux plugins WordPress.');
 
 for (const prefix of ['projets/', 'en/projects/']) {
   const page = read(prefix + 'dendrila-simple-edit/index.html');

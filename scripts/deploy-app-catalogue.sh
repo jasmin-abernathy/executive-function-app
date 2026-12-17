@@ -45,7 +45,14 @@ while IFS= read -r path; do
   esac
 done < "$TMP/pages-list.txt"
 [[ "${#PAGES[@]}" -eq 46 ]] || fail "46 fiches attendues dans Git, ${#PAGES[@]} trouvées."
-FILES+=(downloads/meds-mood/Meds-Mood.apk downloads/meds-mood/SHA256SUMS.txt downloads/meds-mood/release.json downloads/meds-mood/.htaccess downloads/scrabble-scores-fr/Scrabble-Scores-FR.apk downloads/scrabble-scores-fr/SHA256SUMS.txt downloads/scrabble-scores-fr/release.json downloads/scrabble-scores-fr/.htaccess downloads/scrabble-scores-en/Scrabble-Scores-EN.apk downloads/scrabble-scores-en/SHA256SUMS.txt downloads/scrabble-scores-en/release.json downloads/scrabble-scores-en/.htaccess "${PAGES[@]}")
+MM_FILES=(downloads/meds-mood/Meds-Mood.apk downloads/meds-mood/SHA256SUMS.txt downloads/meds-mood/release.json)
+MM_COUNT=0
+for rel in "${MM_FILES[@]}"; do
+  if git -C "$REPO" cat-file -e "origin/main:$SRC/$rel" 2>/dev/null; then MM_COUNT=$((MM_COUNT+1)); fi
+done
+[[ "$MM_COUNT" -eq 0 || "$MM_COUNT" -eq 3 ]] || fail "Distribution Meds & Mood incomplète."
+if [[ "$MM_COUNT" -eq 3 ]]; then FILES+=("${MM_FILES[@]}"); fi
+FILES+=(downloads/meds-mood/.htaccess downloads/scrabble-scores-fr/Scrabble-Scores-FR.apk downloads/scrabble-scores-fr/SHA256SUMS.txt downloads/scrabble-scores-fr/release.json downloads/scrabble-scores-fr/.htaccess downloads/scrabble-scores-en/Scrabble-Scores-EN.apk downloads/scrabble-scores-en/SHA256SUMS.txt downloads/scrabble-scores-en/release.json downloads/scrabble-scores-en/.htaccess "${PAGES[@]}")
 # Fiches historiques ciblées uniquement : jamais de suppression globale.
 RETIRED_PAGES=("projets/sans-effort/index.html" "en/projects/sans-effort/index.html" "projets/communication-libre/index.html" "en/projects/communication-libre/index.html")
 
@@ -62,8 +69,10 @@ for rel in "${FILES[@]}"; do
 done
 
 # Keep the last signed distribution intact if integrity verification fails.
+if [[ "$MM_COUNT" -eq 3 ]]; then
 (cd "$TMP/staging/downloads/meds-mood" && sha256sum -c SHA256SUMS.txt) || fail "APK Meds & Mood : contrôle SHA-256 échoué."
 grep -Fq 'fb4d58075ef803889e2c07e10813412469c00bcf65ae609bb2faa85e07ddf24e' "$TMP/staging/downloads/meds-mood/release.json" || fail "Certificat Meds & Mood inattendu."
+fi
 (cd "$TMP/staging/downloads/scrabble-scores-en" && sha256sum -c SHA256SUMS.txt) || fail "APK LettroScore EN : contrôle SHA-256 échoué."
 grep -Fq '7bb6f3f2b0de8c6ba462d6d3e592a24209edbbf63acd2fe1593b54b3d1f315a9' "$TMP/staging/downloads/scrabble-scores-en/release.json" || fail "Certificat EN inattendu."
 (cd "$TMP/staging/downloads/scrabble-scores-fr" && sha256sum -c SHA256SUMS.txt) || fail "APK LettroScore FR : contrôle SHA-256 échoué."
