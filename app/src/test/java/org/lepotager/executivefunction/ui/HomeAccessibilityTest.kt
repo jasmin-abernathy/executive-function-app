@@ -96,4 +96,40 @@ class HomeAccessibilityTest {
         compose.onNode(hasText("Le dé propose") and hasClickAction()).performClick()
         assertEquals(savedOrder?.first(), started)
     }
+
+    @Test
+    fun suggestionFromHomeNeverPersistsTaskOrder() {
+        var savedOrder: List<String>? = null
+        var started: String? = null
+        var tasks by mutableStateOf(listOf("a", "b").map { TaskItem(it, it, null, TaskStatus.READY, 0, 0) })
+        compose.setContent {
+            ExecutiveFunctionTheme {
+                CompositionLocalProvider(LocalCalmMode provides true) {
+                    HomeScreen(
+                        tasks = tasks,
+                        drawEnabled = true, pauseSuggestionsEnabled = false, pauseAfterMinutes = 25,
+                        onStart = { started = it },
+                        onMoveTask = { _, _ -> }, onApplyTaskOrder = { ids, done ->
+                            savedOrder = ids
+                            tasks = ids.map { id -> tasks.first { it.id == id } }
+                            done(true)
+                        },
+                        onSetTaskColor = { _, _ -> }, onSetDrawEnabled = {},
+                        onSetPauseSuggestionsEnabled = {}, onSetPauseAfterMinutes = {},
+                    )
+                }
+            }
+        }
+        val draw = "Suggérer une tâche au dé"
+        compose.onNodeWithTag("home-task-list").performScrollToNode(hasText(draw))
+        compose.onNodeWithText(draw).performClick()
+        compose.waitForIdle()
+        assertNull(savedOrder)
+        assertNull(started)
+        compose.onNodeWithTag("home-task-list").performScrollToNode(hasText("Le dé propose"))
+        compose.onNodeWithTag("home-task-list").performScrollToNode(hasText("Le dé propose"))
+        compose.onNode(hasText("Le dé propose") and hasClickAction()).performClick()
+        assertTrue(started in setOf("a", "b"))
+        assertNull(savedOrder)
+    }
 }
