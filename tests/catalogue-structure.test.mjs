@@ -132,7 +132,7 @@ for(const slug of ['dendrila-simple-edit','dendrila-forms-wordpress','dendrila-f
   const en=read('en/projects/'+slug+'/index.html');
   assert.ok(fr.includes('WordPress')&&en.includes('WordPress'),slug+' : catégorie WordPress absente');
   assert.ok(fr.includes('class="detail-section"')&&en.includes('class="detail-section"'),slug+' : détails incomplets');
-  const reviewDates = {'dendrila-accessibility-assistant': '2026-10-28', 'dendrila-simple-edit': '2026-11-26', 'dendrila-monitor': '2026-11-28'};
+  const reviewDates = {'dendrila-accessibility-assistant': '2026-10-28', 'dendrila-simple-edit': '2026-12-22', 'dendrila-monitor': '2026-11-28'};
   const reviewed = reviewDates[slug] || '2026-10-11';
   assert.ok(fr.includes(reviewed) && en.includes(reviewed), slug+' : date de révision manquante');
   assert.ok(read('sitemap.xml').includes('/projets/'+slug+'/'),slug+' : sitemap FR incomplet');
@@ -199,3 +199,13 @@ for(const prefix of ['projets/', 'en/projects/']) {
  assert.ok(visio.includes('data-apk-link="dendrila-visio"')&&visio.includes('/apk-release.php?app=dendrila-visio&amp;download=1'));
 }
 assert.ok(read('assets/apk-version.js').includes('/apk-release.php?app='));
+
+// Simple Edit is published on WordPress.org, not a lab-only prototype.
+for (const lang of ['fr','en']) {
+ const home=read(lang==='fr'?'index.html':'en/index.html');
+ const detail=read((lang==='fr'?'projets/':'en/projects/')+'dendrila-simple-edit/index.html');
+ const card=[...home.matchAll(/<article class="project-card[^"]*" data-project-category="wordpress">([\s\S]*?)<\/article>/g)].find(m=>m[1].includes('<h3>Dendrila Simple Edit</h3>'));
+ assert.ok(card && card[1].includes('status-active') && card[1].includes('WordPress.org'));
+ assert.ok(detail.includes('href="https://wordpress.org/plugins/dendrila-simple-edit/"') && detail.includes('0.0.6'));
+ assert.ok(!detail.includes('0.0.1'));
+}
