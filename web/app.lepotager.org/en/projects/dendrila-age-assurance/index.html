@@ -21,13 +21,13 @@
 <main id="contenu" class="detail-page"><div class="shell">
 <a class="detail-back" href="/en/#projets">← Back to all projects</a>
 <div class="detail-head"><div><p class="detail-category">WordPress</p><h1>Dendrila Age Assurance</h1><p class="detail-lede">A privacy-oriented age-assurance foundation for WordPress, designed to minimise exchanged data and gate selected content before rendering.</p></div>
-<aside class="detail-facts"><dl><dt>Current stage</dt><dd>Foundation in PR · not released</dd><dt>Platform</dt><dd>WordPress · PHP 7.4+ · prototype</dd><dt>Reviewed</dt><dd><time datetime="2026-10-11">11 October 2026</time></dd></dl></aside></div>
-<section class="detail-section detail-usecase"><h2>What is it for?</h2><p>For a WordPress website that must restrict some content by age: verify access before displaying protected pages without storing identity documents. The plugin is not released, and protection of directly accessible files remains unresolved.</p></section>
-<section class="detail-section"><h2>Features being developed</h2><ul><li>Sitewide or selected-page protection before the theme renders.</li>
-<li>Server-side AgeVerif OAuth2 adapter with a short-lived signed local proof.</li>
-<li>Designed not to persist identity documents, country or provider access tokens.</li>
-<li>Coverage for WordPress pages, REST responses, archives, feeds and sitemaps.</li></ul></section>
-<section class="detail-section"><h2>Current limitations</h2><p>Images and files already directly accessible by URL or CDN may bypass the PHP gate. Direct-media protection remains a critical limitation. No regulatory approval or compliance claim. Development is on an unmerged PR.</p></section>
+<aside class="detail-facts"><dl><dt>Current stage</dt><dd>Prototype · unreleased</dd><dt>Platform</dt><dd>WordPress · PHP 7.4+ · prototype</dd><dt>Reviewed</dt><dd><time datetime="2026-12-22">22 December 2026</time></dd></dl></aside></div>
+<section class="detail-section"><h2>What is it for?</h2><p>Restrict selected WordPress content by age while minimising transmitted data and avoiding storage of identity documents. The prototype is not publicly released.</p></section>
+<section class="detail-section"><h2>Prototype features</h2><ul><li>Selected-page or sitewide protection before theme rendering.</li>
+<li>AgeVerif OAuth2 integration with short-lived signed local proof.</li>
+<li>Optional storage of imported private media outside the public web root, with age-gated delivery.</li>
+<li>WordPress page, REST, feed, archive and sitemap checks.</li></ul></section>
+<section class="detail-section"><h2>Current limitations</h2><p>Existing publicly accessible files are not moved automatically and may remain accessible. Private storage and hosting must be tested before using sensitive content. No regulatory approval or compliance guarantee; not published or deployed.</p></section>
 <section class="detail-section"><h2>Follow development</h2><p>The repository is private while integration and pilot tests continue.</p><div class="detail-actions"><a href="mailto:contact@lepotager.org?subject=Dendrila%20Age%20Assurance">Contact about this project ↗</a></div></section>
 <section class="detail-section related-projects"><h2>Related projects</h2><ul><li><a href="/en/projects/dendrila-privacy/">dendrila privacy</a></li><li><a href="/en/projects/dendrila-cms/">dendrila cms</a></li></ul></section>
 <a class="detail-back" href="/en/#projets">← Back to all projects</a></div></main>

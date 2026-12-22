@@ -109,7 +109,7 @@ for(const lang of ['fr','en']){
   assert.ok(verger.includes('https://github.com/jasmin-abernathy/verger-associations/tree/work/verger-consultations-simplex-20261105'),lang+' : suivi du prototype Verger absent');
   const epub=read(prefix+'atelier-epub/index.html');
   assert.ok(epub.includes('href="https://epub-gen.lepotager.org/"'),lang+' : lien vers le site EPUB absent de la fiche');
-  assert.ok(epub.includes('2026-10-11'),lang+' : statut EPUB obsolète');
+  assert.ok(epub.includes('2026-12-22'),lang+' : statut EPUB obsolète');
 }
 for (const lang of ['fr','en']) {
   const prefix=lang==='fr'?'projets/':'en/projects/';
@@ -132,7 +132,7 @@ for(const slug of ['dendrila-simple-edit','dendrila-forms-wordpress','dendrila-f
   const en=read('en/projects/'+slug+'/index.html');
   assert.ok(fr.includes('WordPress')&&en.includes('WordPress'),slug+' : catégorie WordPress absente');
   assert.ok(fr.includes('class="detail-section"')&&en.includes('class="detail-section"'),slug+' : détails incomplets');
-  const reviewDates = {'dendrila-accessibility-assistant': '2026-10-28', 'dendrila-simple-edit': '2026-12-22', 'dendrila-monitor': '2026-11-28'};
+  const reviewDates = {'dendrila-accessibility-assistant': '2026-12-22', 'dendrila-simple-edit': '2026-12-22', 'dendrila-monitor': '2026-12-22', 'dendrila-age-assurance': '2026-12-22'};
   const reviewed = reviewDates[slug] || '2026-10-11';
   assert.ok(fr.includes(reviewed) && en.includes(reviewed), slug+' : date de révision manquante');
   assert.ok(read('sitemap.xml').includes('/projets/'+slug+'/'),slug+' : sitemap FR incomplet');
@@ -208,4 +208,18 @@ for (const lang of ['fr','en']) {
  assert.ok(card && card[1].includes('status-active') && card[1].includes('WordPress.org'));
  assert.ok(detail.includes('href="https://wordpress.org/plugins/dendrila-simple-edit/"') && detail.includes('0.0.6'));
  assert.ok(!detail.includes('0.0.1'));
+}
+
+// December catalogue refresh: accurate pilot vs released status in both languages.
+for (const lang of ['fr','en']) {
+ const prefix=lang==='fr'?'projets/':'en/projects/';
+ const home=read(lang==='fr'?'index.html':'en/index.html');
+ assert.ok(home.includes(lang==='fr'?'Alpha · pilote WordPress validé':'Alpha · WordPress pilot tested'));
+ assert.ok(!home.includes(lang==='fr'?'Ces quatre points':'These four entry points'));
+ assert.ok(read(prefix+'dendrila-accessibility-assistant/index.html').includes('WordPress 7.1.5'));
+ assert.ok(read(prefix+'dendrila-privacy/index.html').includes('0.0.10'));
+ assert.ok(read(prefix+'mon-manager-web/index.html').includes('data-apk-link="mon-manager-web"'));
+ assert.ok(read(prefix+'librairie-universelle/index.html').includes('Dropcom'));
+ assert.ok(read(prefix+'dendrila-cms/index.html').includes('work/browser-installer/README.md'));
+ assert.ok(read(prefix+'vevak/index.html').includes('0.4.0-beta.1'));
 }

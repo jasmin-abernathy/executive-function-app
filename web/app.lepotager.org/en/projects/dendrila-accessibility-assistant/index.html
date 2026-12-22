@@ -21,24 +21,19 @@
 <main id="contenu" class="detail-page"><div class="shell">
 <a class="detail-back" href="/en/#projets">← Back to all projects</a>
 <div class="detail-head"><div><p class="detail-category">WordPress</p><h1>Dendrila Accessibility Assistant</h1><p class="detail-lede">An editorial accessibility assistant that identifies potential issues and guides fixes, without claiming automated checks are compliance certification.</p></div>
-<aside class="detail-facts"><dl><dt>Current stage</dt><dd>0.1.0-alpha · experimental, not production tested</dd><dt>Platform</dt><dd>WordPress 6.5+ · PHP 8.1+ · GPL</dd><dt>Reviewed</dt><dd><time datetime="2026-10-28">28 October 2026</time></dd></dl></aside></div>
+<aside class="detail-facts"><dl><dt>Current stage</dt><dd>0.1.0-alpha · WordPress pilot tested</dd><dt>Platform</dt><dd>WordPress 6.5+ · PHP 8.1+ · GPL</dd><dt>Reviewed</dt><dd><time datetime="2026-12-22">22 December 2026</time></dd></dl></aside></div>
 <section class="detail-section detail-usecase"><h2>What is it for?</h2><p>For someone publishing with WordPress: identify images without useful alternative text, poorly structured headings and confusing buttons, then get guidance on fixes. It is an editorial assistant, not a WCAG or RGAA certification.</p></section>
-<section class="detail-section"><h2>What the alpha already does</h2><ul>
-<li>Local checks of saved content: missing image alternatives, alternative text resembling filenames, empty or skipped heading levels, links or buttons with no apparent accessible name, and unlabeled fields.</li>
-<li>Conservative, read-only inspection of Elementor Image, Text, Heading and Button widgets, Divi 4 Image modules, and exploratory detection of Divi 5 blocks. Builder data and page content are not rewritten.</li>
-<li>A dashboard for manually scanning up to the 100 most recent published public posts, plus an editor panel based on the last saved version. Errors and uninspected content are reported separately.</li>
-<li>Media-library guidance: new images may be flagged for completion and reviewed as informative (useful alternative text) or decorative (intentionally empty alternative). Existing media is not blocked and can be reviewed progressively.</li>
-<li>Local operation, with no third-party service, no automatic page edits and no additional WordPress role.</li>
-</ul></section>
-<section class="detail-section"><h2>Proposed improvements — PR #4</h2>
-<p>A <a href="https://github.com/jasmin-abernathy/Dendrila-accessibility-assistant/pull/4">GitHub pull request</a> adds WordPress Plugin Check, prepares the creation of an installable alpha ZIP for testing, and makes incomplete scans explicit when HTML findings exceed 70, Elementor Text widgets are oversized, or structures are too deep. These proposed changes must not be confused with the main branch until merged.</p>
-<p>PHP 8.1 and 8.3 checks passed on that branch, including regression tests. This is not proof of a successful real WordPress installation or acceptance on WordPress.org.</p>
-</section>
+<section class="detail-section"><h2>What the alpha does</h2><ul><li>Local editorial checks: image alternatives, headings, link and button names, and field labels.</li>
+<li>Read-only inspection of supported Gutenberg, Elementor and Divi content, without rewriting page-builder data.</li>
+<li>Rendered-page checks for contrast, keyboard navigation, landmarks, accessible names and horizontal overflow, with JSON export.</li>
+<li>Progressive scans with pause/resume and explicit errors; media-library guidance for informative and decorative images.</li>
+<li>Local operation without external services or automatic page edits.</li></ul></section>
+<section class="detail-section"><h2>Pilot validation</h2><p>The alpha was installed and tested on WordPress 7.1.5 with Elementor Free, including keyboard, media and export workflows. <a href="https://github.com/jasmin-abernathy/Dendrila-accessibility-assistant/pull/4">Pilot test report</a>.</p></section>
 <section class="detail-section"><h2>Testing and limitations</h2>
-<p><strong>Version 0.1.0-alpha: for pilot sites only.</strong> The installable ZIP is produced by a manual GitHub Actions workflow; its availability and installation on a real WordPress site still need verification. Gutenberg, Elementor, Divi 4/5, media-library, keyboard and screen-reader tests remain necessary.</p>
+<p>The alpha is intended for pilot installations only. It is not published on WordPress.org; Plugin Check found outstanding issues. Divi and Elementor Pro on commercial sites and human screen-reader validation remain unverified.</p>
 <p>“100%” only means the scan job completed, even if some content failed or was skipped. Automated checks do not cover all RGAA/WCAG criteria, themes, rendered interactions and contrast, or all dynamic pages. This is neither a full accessibility audit nor a certification.</p>
 </section>
-<section class="detail-section"><h2>Follow development</h2><p>The public repository provides code, documentation and the issue tracker.</p><div class="detail-actions"><a href="https://github.com/jasmin-abernathy/Dendrila-accessibility-assistant">View source code ↗</a><a href="https://github.com/jasmin-abernathy/Dendrila-accessibility-assistant/issues">Report an issue ↗</a><a href="https://github.com/jasmin-abernathy/Dendrila-accessibility-assistant/pull/4">View PR #4 ↗</a></div></section>
+<section class="detail-section"><h2>Follow development</h2><p>The public repository provides code, documentation and the issue tracker.</p><div class="detail-actions"><a href="https://github.com/jasmin-abernathy/Dendrila-accessibility-assistant">View source code ↗</a><a href="https://github.com/jasmin-abernathy/Dendrila-accessibility-assistant/issues">Report an issue ↗</a><a href="https://github.com/jasmin-abernathy/Dendrila-accessibility-assistant/pull/4">Pilot test report ↗</a></div></section>
 <section class="detail-section related-projects"><h2>Related projects</h2><ul><li><a href="/en/projects/dendrila-cms/">dendrila cms</a></li><li><a href="/en/projects/dendrila-simple-edit/">dendrila simple edit</a></li></ul></section>
 <a class="detail-back" href="/en/#projets">← Back to all projects</a></div></main>
 <footer class="site-footer"><div class="shell footer-grid"><div><a class="brand brand-footer" href="/en/"><span><strong>Le Verger</strong><small>de l’Utile</small></span></a><p>Useful, open and privacy-minded digital tools.</p></div><div class="footer-links"><a href="/en/#projets">← Back to all projects</a><a href="/en/legal-notice.html">Legal notice</a><a href="https://www.lepotager.org/">Le Potager du Web</a></div></div></footer>

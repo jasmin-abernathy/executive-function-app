@@ -21,13 +21,13 @@
 <main id="contenu" class="detail-page"><div class="shell">
 <a class="detail-back" href="/#projets">← Revenir aux projets</a>
 <div class="detail-head"><div><p class="detail-category">WordPress</p><h1>Dendrila Age Assurance</h1><p class="detail-lede">Un socle de vérification d’âge pour WordPress conçu pour limiter les données échangées et protéger les contenus sélectionnés avant leur affichage.</p></div>
-<aside class="detail-facts"><dl><dt>État actuel</dt><dd>Socle en PR · non publié</dd><dt>Plateforme</dt><dd>WordPress · PHP 7.4+ · prototype</dd><dt>Informations revues</dt><dd><time datetime="2026-10-11">11 octobre 2026</time></dd></dl></aside></div>
-<section class="detail-section detail-usecase"><h2>À quoi ça sert concrètement ?</h2><p>Pour un site WordPress devant limiter l’accès à certains contenus selon l’âge : afficher une vérification avant les pages concernées, sans conserver les pièces d’identité. Le projet n’est pas publié et la protection des fichiers accessibles directement reste un problème à résoudre.</p></section>
-<section class="detail-section"><h2>Fonctionnalités en développement</h2><ul><li>Protection globale ou de pages choisies avant le rendu du thème.</li>
-<li>Adaptateur serveur AgeVerif OAuth2, avec justificatif local signé de courte durée.</li>
-<li>Absence de conservation prévue des documents d’identité, du pays ou des jetons d’accès fournisseur.</li>
-<li>Contrôles intégrés des pages, API REST, archives, flux et plans de site WordPress.</li></ul></section>
-<section class="detail-section"><h2>Limites actuelles</h2><p>Une image ou un fichier déjà accessible directement par URL ou CDN peut encore contourner la protection PHP ; cette limite doit être résolue pour les médias sensibles. Aucun agrément réglementaire ni conformité garantie. Développement sur PR non fusionnée.</p></section>
+<aside class="detail-facts"><dl><dt>État actuel</dt><dd>Prototype · non publié</dd><dt>Plateforme</dt><dd>WordPress · PHP 7.4+ · prototype</dd><dt>Informations revues</dt><dd><time datetime="2026-12-22">22 décembre 2026</time></dd></dl></aside></div>
+<section class="detail-section"><h2>À quoi ça sert concrètement ?</h2><p>Restreindre certains contenus WordPress selon l’âge, en limitant les données échangées et sans conserver les pièces d’identité. Le prototype n’est pas publié.</p></section>
+<section class="detail-section"><h2>Fonctionnalités du prototype</h2><ul><li>Protection globale ou de pages choisies avant le rendu du thème.</li>
+<li>Intégration AgeVerif OAuth2 avec preuve locale signée de courte durée.</li>
+<li>Stockage optionnel des médias privés importés hors de la racine publique, avec accès conditionné à la preuve d’âge.</li>
+<li>Contrôles des pages, API REST, flux, archives et plans de site WordPress.</li></ul></section>
+<section class="detail-section"><h2>Limites actuelles</h2><p>Les fichiers déjà publics ne sont pas migrés automatiquement et peuvent rester accessibles. Le stockage privé et l’hébergement doivent être validés avant tout usage avec des contenus sensibles. Aucun agrément ni garantie de conformité ; extension non publiée et non déployée.</p></section>
 <section class="detail-section"><h2>Suivre le développement</h2><p>Le dépôt de ce projet reste privé pendant les travaux d’intégration et les tests pilotes.</p><div class="detail-actions"><a href="mailto:contact@lepotager.org?subject=Dendrila%20Age%20Assurance">Contacter l’équipe à propos du projet ↗</a></div></section>
 <section class="detail-section related-projects"><h2>Projets associés</h2><ul><li><a href="/projets/dendrila-privacy/">dendrila privacy</a></li><li><a href="/projets/dendrila-cms/">dendrila cms</a></li></ul></section>
 <a class="detail-back" href="/#projets">← Revenir aux projets</a></div></main>
