@@ -76,6 +76,7 @@ import org.lepotager.executivefunction.R
 import org.lepotager.executivefunction.data.JournalStep
 import org.lepotager.executivefunction.domain.SessionClock
 import org.lepotager.executivefunction.domain.HomeViewMode
+import org.lepotager.executivefunction.domain.ReturnAfterAbsence
 import org.lepotager.executivefunction.domain.TaskDraw
 import org.lepotager.executivefunction.model.ActiveFocus
 import org.lepotager.executivefunction.model.TaskColor
@@ -163,7 +164,9 @@ fun HomeScreen(
     onToggleStep: (String, String, Boolean) -> Unit = { _, _, _ -> },
     workspace: @Composable () -> Unit = {},
     onJournal: () -> Unit = {},
+    onRoutines: () -> Unit = {},
     onCheckIn: () -> Unit = {},
+    onOverload: () -> Unit = {},
     onHelp: () -> Unit = {},
     eligibleDrawIds: Set<String>? = null,
     suggestedTaskId: String? = null,
@@ -263,11 +266,6 @@ fun HomeScreen(
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )
                 Spacer(Modifier.size(14.dp))
-                OutlinedButton(
-                    onClick = onCheckIn,
-                    modifier = Modifier.fillMaxWidth().sizeIn(minHeight = 48.dp).testTag("home-check-in"),
-                ) { Text(stringResource(R.string.home_check_in)) }
-                Spacer(Modifier.size(8.dp))
                 Row(
                     modifier = Modifier.fillMaxWidth(),
                     horizontalArrangement = Arrangement.spacedBy(10.dp),
@@ -292,6 +290,25 @@ fun HomeScreen(
                         )
                     }
                 }
+                // Routines are directly discoverable, but do not displace the two
+                // immediate capture actions.
+                TextButton(
+                    onClick = onRoutines,
+                    modifier = Modifier.fillMaxWidth().sizeIn(minHeight = 48.dp).testTag("home-open-routines"),
+                ) { Text(stringResource(R.string.home_routines)) }
+                // Optional check-ins must never block the first useful action.
+                Spacer(Modifier.size(8.dp))
+                Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                    OutlinedButton(
+                        onClick = onCheckIn,
+                        modifier = Modifier.weight(1f).sizeIn(minHeight = 48.dp).testTag("home-check-in"),
+                    ) { Text(stringResource(R.string.home_check_in), textAlign = TextAlign.Center) }
+                    OutlinedButton(
+                        onClick = onOverload,
+                        modifier = Modifier.weight(1f).sizeIn(minHeight = 48.dp).testTag("home-overload"),
+                    ) { Text(stringResource(R.string.overload_title), textAlign = TextAlign.Center) }
+                }
+                Spacer(Modifier.size(8.dp))
                 if (lowEnergy) {
                     Text(stringResource(R.string.low_energy_active), style = MaterialTheme.typography.titleMedium)
                     Text(stringResource(R.string.low_energy_explanation))
@@ -322,6 +339,50 @@ fun HomeScreen(
                             FilledTonalButton(onClick = { onStart(recent.id) }) {
                                 Text(stringResource(R.string.return_to_task_action))
                             }
+                        }
+                    }
+                }
+            }
+            item(key = "home-workspace-notes") { workspace() }
+            if (drawEnabled && tasks.isNotEmpty()) {
+                item {
+                    FilledTonalButton(
+                        onClick = { beginDraw(drawnTaskId, onlyPropose = true) },
+                        enabled = !isDrawing && !reorder.saving && reorder.dragged == null && tasks.any {
+                            it.status == org.lepotager.executivefunction.model.TaskStatus.READY &&
+                                (drawEligibleIds == null || it.id in drawEligibleIds)
+                        },
+                        colors = appTonalButtonColors(),
+                        modifier = Modifier.fillMaxWidth().sizeIn(minHeight = 48.dp),
+                    ) {
+                        ToolGlyph(ToolGlyphKind.DRAW)
+                        Spacer(Modifier.size(8.dp))
+                        Text(stringResource(R.string.draw_propose_action))
+                    }
+                }
+                item {
+                    TextButton(
+                        onClick = { beginDraw(drawnTaskId) },
+                        enabled = !isDrawing && !reorder.saving && reorder.dragged == null && visibleTaskIds == null && tasks.any {
+                            it.status == org.lepotager.executivefunction.model.TaskStatus.READY &&
+                                (drawEligibleIds == null || it.id in drawEligibleIds)
+                        },
+                        modifier = Modifier.fillMaxWidth().sizeIn(minHeight = 48.dp),
+                    ) { Text(stringResource(R.string.draw_action)) }
+                }
+                if (!isDrawing) tasks.firstOrNull { it.id == drawnTaskId && (visibleTaskIds == null || it.id in visibleTaskIds) }?.let { task ->
+                    item(key = "drawn-${task.id}") {
+                        Box(Modifier.bringIntoViewRequester(drawResultRequester)) {
+                            TaskDrawPanel(
+                                task = task,
+                                proposalOnly = proposalOnly,
+                                onRedraw = { beginDraw(task.id, proposalOnly) },
+                                onStart = { onStart(task.id) },
+                                steps = taskSteps[task.id].orEmpty(),
+                                onToggleStep = { stepId, checked -> onToggleStep(task.id, stepId, checked) },
+                                customStartAvailable = customStartAvailable,
+                                onStartCustom = { onStartCustom(task.id) },
+                            )
                         }
                     }
                 }
@@ -397,39 +458,6 @@ fun HomeScreen(
                     )
                 }
             }
-            if (drawEnabled && tasks.isNotEmpty()) {
-                item {
-                    FilledTonalButton(
-                        onClick = { beginDraw(drawnTaskId) },
-                        enabled = !isDrawing && !reorder.saving && reorder.dragged == null && tasks.any {
-                            it.status == org.lepotager.executivefunction.model.TaskStatus.READY &&
-                                (drawEligibleIds == null || it.id in drawEligibleIds)
-                        },
-                        colors = appTonalButtonColors(),
-                        modifier = Modifier.fillMaxWidth().sizeIn(minHeight = 48.dp),
-                    ) {
-                        ToolGlyph(ToolGlyphKind.DRAW)
-                        Spacer(Modifier.size(8.dp))
-                        Text(stringResource(R.string.draw_action))
-                    }
-                }
-                if (!isDrawing) tasks.firstOrNull { it.id == drawnTaskId && (visibleTaskIds == null || it.id in visibleTaskIds) }?.let { task ->
-                    item(key = "drawn-${task.id}") {
-                        Box(Modifier.bringIntoViewRequester(drawResultRequester)) {
-                            TaskDrawPanel(
-                                task = task,
-                                proposalOnly = proposalOnly,
-                                onRedraw = { beginDraw(task.id, proposalOnly) },
-                                onStart = { onStart(task.id) },
-                                steps = taskSteps[task.id].orEmpty(),
-                                onToggleStep = { stepId, checked -> onToggleStep(task.id, stepId, checked) },
-                                customStartAvailable = customStartAvailable,
-                                onStartCustom = { onStartCustom(task.id) },
-                            )
-                        }
-                    }
-                }
-            }
             item {
                 Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
                     TextButton(
@@ -476,8 +504,6 @@ fun HomeScreen(
                     )
                 }
             }
-            // Notes and themes remain optional; their detail is the last home block.
-            item(key = "home-workspace-notes") { workspace() }
         }
         if (isDrawing) Box(
             modifier = Modifier.fillMaxSize().zIndex(10f),
@@ -997,6 +1023,7 @@ fun FocusScreen(
     modalBlocked: Boolean = false,
     onJournal: () -> Unit = {},
     onHome: () -> Unit = {},
+    onOverload: () -> Unit = {},
     onMini: () -> Unit = {},
     onNote: () -> Unit = {},
     overlayEnabled: Boolean,
@@ -1059,6 +1086,7 @@ fun FocusScreen(
         displayedSeconds % 60,
     )
     val captureDescription = stringResource(R.string.focus_tool_capture)
+    val pauseTapDescription = stringResource(R.string.focus_tap_pause_description)
 
     Column(
         modifier = Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(24.dp),
@@ -1072,6 +1100,10 @@ fun FocusScreen(
             OutlinedButton(onClick = onHome, modifier = Modifier.fillMaxWidth().testTag("focus-back-home")) {
                 Text(stringResource(R.string.focus_back_home))
             }
+            TextButton(
+                onClick = onOverload,
+                modifier = Modifier.fillMaxWidth().sizeIn(minHeight = 48.dp).testTag("focus-overload"),
+            ) { Text(stringResource(R.string.overload_title)) }
             Text(
                 text = stringResource(R.string.focus_label),
                 style = MaterialTheme.typography.labelLarge,
@@ -1114,8 +1146,14 @@ fun FocusScreen(
                 text = (if (overtime > 0) "+" else "") + formatElapsed(displayedTime),
                 fontSize = 54.sp,
                 fontWeight = FontWeight.Light,
-                modifier = Modifier.semantics { contentDescription = accessibleElapsed },
+                textAlign = TextAlign.Center,
+                modifier = Modifier
+                    .sizeIn(minWidth = 160.dp, minHeight = 64.dp)
+                    .clickable(role = Role.Button, onClick = { onInterrupt(null) })
+                    .testTag("focus-timer-tap-pause")
+                    .semantics { contentDescription = accessibleElapsed + ". " + pauseTapDescription },
             )
+            Text(stringResource(R.string.focus_tap_pause_hint), style = MaterialTheme.typography.bodySmall)
         }
 
         Column(
@@ -1247,15 +1285,21 @@ fun ResumeScreen(
     activeFocus: ActiveFocus,
     onResume: (String?) -> Unit,
     onPostpone: () -> Unit,
+    onQuickNote: () -> Unit = {},
+    onOverload: () -> Unit = {},
 ) {
     var showSmaller by remember { mutableStateOf(false) }
+    val returningAfterLongAbsence = ReturnAfterAbsence.shouldAskWhatHelpsNow(
+        interruptedAtMs = activeFocus.session.updatedAt,
+        nowMs = System.currentTimeMillis(),
+    )
     Column(
         modifier = Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(24.dp),
         horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.spacedBy(18.dp, Alignment.CenterVertically),
     ) {
         Text(
-            text = stringResource(R.string.resume_title),
+            text = stringResource(if (returningAfterLongAbsence) R.string.resume_after_absence_question else R.string.resume_title),
             style = MaterialTheme.typography.headlineLarge,
             fontWeight = FontWeight.SemiBold,
             textAlign = TextAlign.Center,
@@ -1303,6 +1347,10 @@ fun ResumeScreen(
             Spacer(Modifier.size(8.dp))
             Text(stringResource(R.string.make_smaller_action))
         }
+        TextButton(
+            onClick = onQuickNote,
+            modifier = Modifier.fillMaxWidth().sizeIn(minHeight = 48.dp).testTag("resume-quick-note"),
+        ) { Text(stringResource(R.string.focus_note_while_paused)) }
         OutlinedButton(
             onClick = onPostpone,
             colors = appOutlinedButtonColors(),
@@ -1313,6 +1361,10 @@ fun ResumeScreen(
             Spacer(Modifier.size(8.dp))
             Text(stringResource(R.string.choose_another_action))
         }
+        TextButton(
+            onClick = onOverload,
+            modifier = Modifier.fillMaxWidth().sizeIn(minHeight = 48.dp).testTag("resume-overload"),
+        ) { Text(stringResource(R.string.overload_title)) }
     }
 
     if (showSmaller) {
@@ -1608,3 +1660,4 @@ internal fun RunningFocusBanner(active: ActiveFocus, onReturn: () -> Unit) {
         }
     }
 }
+
