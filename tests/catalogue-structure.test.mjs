@@ -220,7 +220,7 @@ for (const lang of ['fr','en']) {
  assert.ok(read(prefix+'dendrila-privacy/index.html').includes('0.0.10'));
  assert.ok(read(prefix+'mon-manager-web/index.html').includes('data-apk-link="mon-manager-web"'));
  assert.ok(read(prefix+'librairie-universelle/index.html').includes('Dropcom'));
- assert.ok(read(prefix+'dendrila-cms/index.html').includes('work/browser-installer/README.md'));
+ assert.ok(read(prefix+'dendrila-cms/index.html').includes('https://github.com/jasmin-abernathy/dendrila-cms/blob/main/docs/INSTALLATION.md'));
  assert.ok(read(prefix+'vevak/index.html').includes('0.4.0-beta.1'));
 }
 
