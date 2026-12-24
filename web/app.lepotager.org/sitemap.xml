@@ -251,4 +251,16 @@
   <url><loc>https://app.lepotager.org/en/projects/scrabble-scores-en/</loc><lastmod>2026-12-12</lastmod><xhtml:link rel="alternate" hreflang="fr" href="https://app.lepotager.org/projets/scrabble-scores-en/"/><xhtml:link rel="alternate" hreflang="en" href="https://app.lepotager.org/en/projects/scrabble-scores-en/"/></url>
   <url><loc>https://app.lepotager.org/projets/meds-mood/</loc><lastmod>2026-12-22</lastmod><xhtml:link rel="alternate" hreflang="fr" href="https://app.lepotager.org/projets/meds-mood/"/><xhtml:link rel="alternate" hreflang="en" href="https://app.lepotager.org/en/projects/meds-mood/"/></url>
   <url><loc>https://app.lepotager.org/en/projects/meds-mood/</loc><lastmod>2026-12-22</lastmod><xhtml:link rel="alternate" hreflang="fr" href="https://app.lepotager.org/projets/meds-mood/"/><xhtml:link rel="alternate" hreflang="en" href="https://app.lepotager.org/en/projects/meds-mood/"/></url>
+  <url>
+    <loc>https://app.lepotager.org/projets/carte-terrain/</loc>
+    <lastmod>2026-12-24</lastmod>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://app.lepotager.org/projets/carte-terrain/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://app.lepotager.org/en/projects/carte-terrain/"/>
+  </url>
+  <url>
+    <loc>https://app.lepotager.org/en/projects/carte-terrain/</loc>
+    <lastmod>2026-12-24</lastmod>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://app.lepotager.org/projets/carte-terrain/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://app.lepotager.org/en/projects/carte-terrain/"/>
+  </url>
 </urlset>

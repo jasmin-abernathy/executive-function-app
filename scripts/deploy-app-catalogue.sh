@@ -44,7 +44,7 @@ while IFS= read -r path; do
     projets/*/index.html|en/projects/*/index.html) PAGES+=("$rel");;
   esac
 done < "$TMP/pages-list.txt"
-[[ "${#PAGES[@]}" -eq 46 ]] || fail "46 fiches attendues dans Git, ${#PAGES[@]} trouvées."
+[[ "${#PAGES[@]}" -eq 48 ]] || fail "48 fiches attendues dans Git, ${#PAGES[@]} trouvées."
 MM_FILES=(downloads/meds-mood/Meds-Mood.apk downloads/meds-mood/SHA256SUMS.txt downloads/meds-mood/release.json)
 MM_COUNT=0
 for rel in "${MM_FILES[@]}"; do
@@ -88,6 +88,7 @@ for lang in index.html en/index.html; do
   grep -Fq 'data-project-group="sites"' "$TMP/staging/$lang" || fail "Section Gestion de sites absente: $lang"
   [[ "$(grep -Fc '<h3>LettroScore</h3>' "$TMP/staging/$lang")" -eq 1 ]] || fail "Carte unique LettroScore absente: $lang"
   grep -Fq 'Dendrila Forms' "$TMP/staging/$lang" || fail "Dendrila Forms absent: $lang"
+  grep -Fq 'Carte Terrain' "$TMP/staging/$lang" || fail "Carte Terrain absent: $lang"
   grep -Fq 'Dendrila Visio' "$TMP/staging/$lang" || fail "Dendrila Visio absent: $lang"
   grep -Fq 'Livraison Commune' "$TMP/staging/$lang" || fail "Livraison Commune absente: $lang"
   grep -Fq 'simplex-chat/' "$TMP/staging/$lang" || fail "Contributions SimpleX absentes: $lang"
