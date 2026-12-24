@@ -163,7 +163,7 @@ for(const path of ['projets/dendrila-visio/index.html','en/projects/dendrila-vis
   assert.ok(html.includes('Coturn')&&html.includes('Cloudflare')&&html.includes('mailto:contact@lepotager.org?subject='));
   assert.ok(html.includes(path.startsWith('en/')?'€150':'150 €')&&html.includes(path.startsWith('en/')?'€15':'15 €')&&html.includes(path.startsWith('en/')?'€25':'25 €'));
   assert.ok(html.includes('href="https://github.com/jasmin-abernathy/dendrila-visio"'));
-  assert.ok(html.includes('href="/downloads/dendrila-visio/dendrila-visio-install.zip" download'));
+  assert.match(html, /href="https:\/\/github\.com\/jasmin-abernathy\/dendrila-visio\/releases\/download\/[^"/]+\/dendrila-visio-install\.zip" download/);
   assert.ok(read('sitemap.xml').includes('<loc>'+url+'</loc>'));
   for(const match of html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g))JSON.parse(match[1]);
 }

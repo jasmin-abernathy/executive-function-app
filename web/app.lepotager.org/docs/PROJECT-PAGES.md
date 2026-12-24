@@ -112,4 +112,4 @@ Les licences Studio (10 sites) et Agence (50 sites) sont commercialisées. Le si
 
 ## 24 décembre 2026 — Carte Terrain
 
-Ajout de Carte Terrain en Applications : 23 cartes par langue, 48 fiches, familles 7/3/8/5. Fiches FR/EN, guide d'auto-hébergement et accès aux versions Android. La disponibilité d'un APK dépend de la compilation et de la publication sur GitHub.
+Ajout de Carte Terrain en Applications : 23 cartes par langue, 48 fiches, familles 7/3/8/5. Fiches FR/EN, guide d'auto-hébergement et accès aux versions Android. L’APK de préversion 0.1.0 a été compilée et publiée en GitHub Release permanente, avec fichier SHA-256.
