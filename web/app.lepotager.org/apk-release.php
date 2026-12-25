@@ -5,6 +5,7 @@ const APK_SOURCES = [
     'dendrila-visio' => ['repo'=>'dendrila-visio','asset'=>'dendrila-visio.apk','ttl'=>300],
     'verger-associations' => ['repo'=>'verger-associations','asset'=>'verger-associations.apk','ttl'=>600],
     'mon-manager-web' => ['repo'=>'lepotager-site-manager','ttl'=>600],
+    'carte-terrain' => ['repo'=>'carte-terrain','ttl'=>300],
     'vevak' => ['repo'=>'vevak','ttl'=>600],
 ];
 const APK_LOCAL = [
@@ -40,6 +41,19 @@ function apkSelect(string $id, array $releases): ?array {
         } elseif ($id==='mon-manager-web') {
             if (!preg_match('/^v(([0-9]+\.[0-9]+\.[0-9]+)-beta\.[0-9]+)$/D',$tag,$m)) continue;
             $version=$order=$m[1];$name='mon-manager-web-'.$m[2].'-beta.apk';
+        } elseif ($id==='carte-terrain') {
+            // Stable native releases only, with the control files produced by the signing workflow.
+            if (($r['prerelease']??true)!==false || !preg_match('/^android-v([0-9]+\.[0-9]+\.[0-9]+)$/D',$tag,$m)) continue;
+            $version=$order=$m[1]; $name='carte-terrain-'.$version.'.apk';
+            $controls=['SHA256SUMS.txt'=>false,'CERTIFICATE.txt'=>false];
+            foreach ($r['assets'] as $control) {
+                if (!is_array($control) || !is_string($control['name']??null)) continue;
+                $cn=$control['name'];
+                if (array_key_exists($cn,$controls) && ($control['state']??null)==='uploaded' &&
+                    is_int($control['size']??null) && $control['size']>0 &&
+                    ($control['browser_download_url']??null)==='https://github.com/jasmin-abernathy/carte-terrain/releases/download/'.$tag.'/'.$cn) $controls[$cn]=true;
+            }
+            if (in_array(false,$controls,true)) continue;
         } elseif ($id==='vevak') {
             if ($tag!=='beta') continue;
         }
@@ -113,6 +127,7 @@ try{$result=isset(APK_LOCAL[$id])?apkLocal($id):apkCached($id);}catch(Throwable 
 if(($_GET['download']??'')==='1'){
     // The VeVak project intentionally does not offer unrestricted test distribution.
     if($id==='vevak'){http_response_code(404);exit;}
+    if(!$result && $id==='carte-terrain'){header('Location: https://github.com/jasmin-abernathy/carte-terrain/releases',true,302);exit;}
     if(!$result){http_response_code(503);header('Content-Type: text/plain; charset=utf-8');echo 'Version APK temporairement indisponible. Réessayez plus tard.';exit;}
     header('Location: '.$result['url'],true,302);exit;
 }

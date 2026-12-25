@@ -11,6 +11,9 @@ on:
       - 'web/app.lepotager.org/assets/**'
       - 'web/app.lepotager.org/sitemap.xml'
       - 'tests/catalogue-structure.test.mjs'
+      - 'tests/apk-release.test.php'
+      - 'web/app.lepotager.org/apk-release.php'
+      - '.github/workflows/catalogue-check.yml'
       - 'scripts/deploy-app-catalogue.sh'
   pull_request:
     paths:
@@ -21,6 +24,9 @@ on:
       - 'web/app.lepotager.org/assets/**'
       - 'web/app.lepotager.org/sitemap.xml'
       - 'tests/catalogue-structure.test.mjs'
+      - 'tests/apk-release.test.php'
+      - 'web/app.lepotager.org/apk-release.php'
+      - '.github/workflows/catalogue-check.yml'
       - 'scripts/deploy-app-catalogue.sh'
   workflow_dispatch:
 
@@ -44,4 +50,6 @@ jobs:
         run: |
           node --check web/app.lepotager.org/assets/app.js
           node --test tests/catalogue-structure.test.mjs
+          php -l web/app.lepotager.org/apk-release.php
+          php tests/apk-release.test.php
           bash -n scripts/deploy-app-catalogue.sh
