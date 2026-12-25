@@ -1,0 +1,11 @@
+/* Carte Terrain: full, uncropped previews with links to original-sized screenshots. */
+.ct-gallery {max-width:none}
+.ct-gallery-grid {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:22px}
+.ct-gallery-grid figure {min-width:0;margin:0;padding:14px;border:1px solid var(--line,#c9d8ce);border-radius:18px;background:#fff;display:flex;flex-direction:column;gap:12px}
+.ct-gallery-grid a {display:flex;align-items:flex-start;justify-content:center;min-width:0;height:clamp(360px,55vw,540px);padding:10px;background:#edf3ee;border-radius:12px;overflow:hidden}
+.ct-gallery-grid a:focus-visible {outline:3px solid #32664d;outline-offset:3px}
+.ct-gallery-grid img {display:block;width:100%;height:100%;object-fit:contain;object-position:center top}
+.ct-gallery-grid figcaption {color:#173d2b;font-weight:750;line-height:1.45}
+.ct-gallery-grid figcaption small {display:block;margin-top:4px;color:#526459;font-size:.85rem;font-weight:500}
+@media(max-width:900px){.ct-gallery-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.ct-gallery-grid{grid-template-columns:minmax(0,1fr)}.ct-gallery-grid a{height:min(75vh,600px);min-height:320px}}
