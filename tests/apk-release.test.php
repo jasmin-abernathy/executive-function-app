@@ -20,4 +20,23 @@ $vv=fake('vevak','beta','VeVak-0.3.15-foss-beta-0a75d41.apk');
 check(apkSelect('vevak',[$vv])['version']==='0.3.15-beta','VeVak named binary');
 $new['assets'][0]['browser_download_url']='https://example.org/dendrila-visio.apk';
 check(apkSelect('dendrila-visio',[$new])===null,'reject foreign destination');
+function ct(string $version, bool $draft=false, bool $pre=false):array {
+    $tag='android-v'.$version;
+    $release=fake('carte-terrain',$tag,'carte-terrain-'.$version.'.apk',$draft);
+    $release['prerelease']=$pre;
+    foreach (['CERTIFICATE.txt','SHA256SUMS.txt'] as $name) {
+        $release['assets'][]=fake('carte-terrain',$tag,$name)['assets'][0];
+    }
+    return $release;
+}
+$ctOld=ct('1.3.0'); $ctNew=ct('1.3.10'); $ctOther=ct('1.3.2');
+$ctDraft=ct('2.0.0',true); $ctPre=ct('3.0.0',false,true);
+$ctMissing=ct('4.0.0'); array_pop($ctMissing['assets']);
+$ctForeign=ct('5.0.0');$ctForeign['assets'][0]['browser_download_url']='https://example.org/carte-terrain-5.0.0.apk';
+$ctCandidate=ct('6.0.0');$ctCandidate['assets'][0]['name']='carte-terrain-6.0.0-candidate.apk';
+$ctIncomplete=ct('7.0.0');$ctIncomplete['assets'][1]['state']='new';
+check(apkSelect('carte-terrain',[$ctOld])['version']==='1.3.0','existing stable APK');
+$selected=apkSelect('carte-terrain',[$ctOther,$ctNew,$ctOld,$ctDraft,$ctPre,$ctMissing,$ctForeign,$ctCandidate,$ctIncomplete]);
+check($selected['version']==='1.3.10' && $selected['url']==='https://github.com/jasmin-abernathy/carte-terrain/releases/download/android-v1.3.10/carte-terrain-1.3.10.apk','automatic semver selection; reject draft, beta, incomplete controls, candidate and foreign URL');
+check(apkSelect('carte-terrain',[$ctMissing,$ctPre,$ctDraft])===null,'no eligible APK');
 echo "APK release selection tests passed\n";
