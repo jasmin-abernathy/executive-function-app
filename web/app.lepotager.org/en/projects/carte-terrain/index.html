@@ -5,7 +5,7 @@
 <meta property="og:title" content="Carte Terrain — Private self-hosted mapping"><meta property="og:description" content="A private map to organize field activities, keep track of visits and easily find places that need attention."><meta property="og:url" content="https://app.lepotager.org/en/projects/carte-terrain/"><meta property="og:type" content="article">
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebPage","@id":"https://app.lepotager.org/en/projects/carte-terrain/#webpage","url":"https://app.lepotager.org/en/projects/carte-terrain/","name":"Carte Terrain — Private self-hosted mapping","description":"A private map to organize field activities, keep track of visits and easily find places that need attention.","inLanguage":"en"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://app.lepotager.org/en/"},{"@type":"ListItem","position":2,"name":"Carte Terrain","item":"https://app.lepotager.org/en/projects/carte-terrain/"}]}]}</script>
 <link rel="alternate" hreflang="fr" href="https://app.lepotager.org/projets/carte-terrain/"><link rel="alternate" hreflang="en" href="https://app.lepotager.org/en/projects/carte-terrain/"><link rel="icon" href="/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="/assets/style.css?v=20261010-families1"><link rel="stylesheet" href="/assets/project-detail.css?v=20261009"><link rel="stylesheet" href="/assets/carte-terrain/gallery.css?v=2"><link rel="stylesheet" href="/accessibility.css"><script defer src="/accessibility.js"></script></head>
+<link rel="stylesheet" href="/assets/style.css?v=20261010-families1"><link rel="stylesheet" href="/assets/project-detail.css?v=20261009"><link rel="stylesheet" href="/assets/carte-terrain/gallery.css?v=3"><link rel="stylesheet" href="/accessibility.css"><script defer src="/accessibility.js"></script></head>
 <body><a class="skip-link" href="#contenu">Skip to content</a>
 <header class="site-header"><div class="shell header-inner"><a class="brand" href="/en/" aria-label="Le Verger de l’Utile">
 <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 48 48"><path d="M24 40V19"/><path d="M24 25c-7.8 0-13-4.8-13-12 7.6 0 13 4.5 13 12Z"/><path d="M24 20c7.8 0 13-4.8 13-12-7.6 0-13 4.5-13 12Z"/></svg></span><span><strong>Le Verger</strong><small>de l’Utile</small></span></a>
@@ -27,6 +27,11 @@
 <section class="detail-section"><h2>What you can do</h2><ul><li>Add intervention points by tapping the map or choosing an address from search results. Manually added points are shown in purple, so they are easy to tell apart from the municipal inventory.</li><li>Select streets, record visits and flag inaccessible addresses.</li><li>See everything on the overview map or switch to a view showing only intervention points or streets.</li><li>Filter places that need another visit, search for addresses and review past work.</li><li>Propose several dates and times for an activity and collect everyone's availability: available, maybe or unavailable. Choose your own poll title and confirm a suitable time slot.</li><li>Manage your team's access and keep in touch using built-in messaging.</li><li>Choose light or dark mode and limit map downloads to the areas you need.</li><li>Keep field notes and photos, manage supplies, view reports and share documents.</li><li>Save entries on your phone when the connection drops and send them when it returns.</li><li>Protect your account with optional two-factor authentication and receive Android notifications for new discussions.</li><li>Use Carte Terrain in French or English, from your browser or the Android app.</li></ul></section><section class="detail-section"><h2>How to get started</h2><p>If you manage your team's map, follow the installation guide to host it on your server and create your administrator account.</p><ol><li>Open your map in a browser and select “Android app”.</li><li>Copy the synchronization code.</li><li>Download the app, paste the code when you first open it, and sign in with your usual account.</li></ol></section><section class="detail-section"><h2>Your map, on your phone</h2><p>Access the same map and information on your phone as on your computer. The synchronization code simply tells the app where to find your private map. You still need your usual username and password to access it.</p><p>The app is available for Android 8 and later. You need an internet connection to sign in and retrieve your team's data. If a connection drops while you are working, enable offline sync to keep new entries on your device until they can be sent.</p></section><section class="detail-section"><h2>Repository and documentation</h2><div class="detail-actions"><a href="https://github.com/jasmin-abernathy/carte-terrain">Source code ↗</a><a href="https://github.com/jasmin-abernathy/carte-terrain/issues">Report a problem ↗</a></div><div class="detail-actions"><a href="https://github.com/jasmin-abernathy/carte-terrain/releases/tag/android-v1.2.0">Download page ↗</a><a href="https://github.com/jasmin-abernathy/carte-terrain/releases/download/android-v1.2.0/SHA256SUMS.txt">Download checksum ↗</a></div></section><a class="detail-back" href="/en/#projets">← Back to projects</a></div></main><footer class="site-footer"><div class="shell footer-grid"><div><a class="brand brand-footer" href="/en/"><span><strong>Le Verger</strong><small>de l’Utile</small></span></a>
 <p>Useful, open and privacy-minded digital tools.</p></div><div class="footer-links">
 <a href="/en/#projets">Back to all projects</a><a href="/en/legal-notice.html">Legal notice</a><a href="https://www.lepotager.org/">Le Potager du Web</a></div></div></footer>
+<dialog id="ct-image-viewer" class="ct-viewer" aria-labelledby="ct-viewer-title">
+  <header class="ct-viewer-header"><h2 id="ct-viewer-title">Screenshot viewer</h2><button type="button" data-viewer-close autofocus><span aria-hidden="true">×</span> Close</button></header>
+  <div class="ct-viewer-scroll" tabindex="0" role="group" aria-label="Full-size screenshot"><img alt=""></div>
+  <div class="ct-viewer-footer"><button type="button" data-viewer-prev><span aria-hidden="true">←</span> Previous</button><span class="ct-viewer-count" aria-live="polite" aria-atomic="true">1 / 5</span><button type="button" data-viewer-next>Next <span aria-hidden="true">→</span></button></div>
+</dialog>
 <script>document.querySelectorAll('[data-language]').forEach(function(a){a.addEventListener('click',function(){try{localStorage.setItem('lepotager-apps-language',a.dataset.language)}catch(e){}})});</script>
 <script>(function(){
   var carousel=document.querySelector('.ct-carousel');
@@ -67,5 +72,55 @@
   window.addEventListener('resize',function(){go(index)});
   controls.hidden=false;
   refresh();
+  // Leave the original image links as a fallback if native dialogs are unavailable.
+  var viewer=document.getElementById('ct-image-viewer');
+  if(viewer&&typeof viewer.showModal==='function'){
+    var viewImage=viewer.querySelector('img');
+    var viewTitle=viewer.querySelector('h2');
+    var viewCount=viewer.querySelector('.ct-viewer-count');
+    var viewScroll=viewer.querySelector('.ct-viewer-scroll');
+    var closeButton=viewer.querySelector('[data-viewer-close]');
+    var viewIndex=0;
+    function showImage(i){
+      viewIndex=(i+slides.length)%slides.length;
+      var slide=slides[viewIndex];
+      var source=slide.querySelector('img');
+      viewImage.src=source.src;
+      viewImage.alt=source.alt;
+      viewImage.width=source.width;
+      viewImage.height=source.height;
+      viewTitle.textContent=slide.querySelector('figcaption').firstChild.textContent.trim();
+      viewCount.textContent=(viewIndex+1)+' / '+slides.length;
+      viewScroll.scrollTop=0;
+      viewScroll.scrollLeft=0;
+    }
+    slides.forEach(function(slide,i){
+      var link=slide.querySelector('a');
+      link.setAttribute('aria-haspopup','dialog');
+      link.addEventListener('click',function(e){
+        if(e.ctrlKey||e.metaKey||e.shiftKey||e.altKey||e.button!==0)return;
+        showImage(i);
+        try{viewer.showModal()}catch(error){return}
+        e.preventDefault();
+        document.documentElement.classList.add('ct-viewer-open');
+        closeButton.focus({preventScroll:true});
+      });
+    });
+    closeButton.addEventListener('click',function(){viewer.close()});
+    viewer.querySelector('[data-viewer-prev]').addEventListener('click',function(){showImage(viewIndex-1)});
+    viewer.querySelector('[data-viewer-next]').addEventListener('click',function(){showImage(viewIndex+1)});
+    viewer.addEventListener('keydown',function(e){
+      if(e.key==='ArrowLeft'||e.key==='ArrowRight'){
+        e.preventDefault();
+        showImage(viewIndex+(e.key==='ArrowRight'?1:-1));
+      }
+    });
+    viewer.addEventListener('close',function(){
+      document.documentElement.classList.remove('ct-viewer-open');
+      go(viewIndex);
+      slides[viewIndex].querySelector('a').focus({preventScroll:true});
+    });
+  }
+
 })();</script>
 </body></html>

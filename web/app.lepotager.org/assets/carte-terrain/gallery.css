@@ -16,3 +16,20 @@
 .ct-carousel button:focus-visible,.ct-gallery-grid:focus-visible {outline:3px solid #32664d;outline-offset:3px}
 .ct-gallery-grid a:focus-visible {outline:3px solid #32664d;outline-offset:-3px}
 @media(max-width:560px){.ct-carousel{margin-top:14px}.ct-gallery-grid figure{padding:9px}.ct-gallery-grid a{height:clamp(260px,48vh,400px)}}
+
+/* Full-screen viewer: controls stay visible while the tall image scrolls. */
+.ct-viewer {box-sizing:border-box;position:fixed;inset:0;width:100%;height:100%;height:100dvh;max-width:none;max-height:none;margin:0;padding:0;border:0;border-radius:0;background:#14251e;color:#fff;overflow:hidden}
+.ct-viewer:not([open]) {display:none}
+.ct-viewer[open] {display:grid;grid-template-rows:auto minmax(0,1fr) auto}
+.ct-viewer::backdrop {background:#14251e}
+html.ct-viewer-open,html.ct-viewer-open body {overflow:hidden;overscroll-behavior:none}
+.ct-viewer-header,.ct-viewer-footer {display:flex;align-items:center;justify-content:space-between;gap:8px;background:#1d382b;padding:10px max(12px,env(safe-area-inset-right)) 10px max(12px,env(safe-area-inset-left))}
+.ct-viewer-header {padding-top:calc(10px + env(safe-area-inset-top));border-bottom:1px solid #476252}
+.ct-viewer-footer {padding-bottom:calc(10px + env(safe-area-inset-bottom));border-top:1px solid #476252}
+.ct-viewer-header h2 {min-width:0;margin:0;color:#fff;font:700 clamp(1rem,3.8vw,1.3rem)/1.3 system-ui,sans-serif;overflow-wrap:anywhere}
+.ct-viewer button {display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:48px;min-width:48px;flex-shrink:0;padding:8px 12px;border:1px solid #8da99a;border-radius:12px;background:#eff6f0;color:#173d2b;font:700 .95rem/1.3 system-ui,sans-serif;cursor:pointer}
+.ct-viewer button:focus-visible {outline:3px solid #f7ce73;outline-offset:2px}
+.ct-viewer-scroll {min-height:0;overflow:auto;overscroll-behavior:contain;padding:12px max(8px,env(safe-area-inset-right)) 12px max(8px,env(safe-area-inset-left))}
+.ct-viewer-scroll img {display:block;width:auto;height:auto;max-width:100%;margin:0 auto;border-radius:6px}
+.ct-viewer-count {font-weight:750;font-variant-numeric:tabular-nums;white-space:nowrap;color:#fff}
+@media(max-width:350px){.ct-viewer button{padding-inline:8px;font-size:.82rem}.ct-viewer-footer{gap:4px;padding-inline:8px}}
