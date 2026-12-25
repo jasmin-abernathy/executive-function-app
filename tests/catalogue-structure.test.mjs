@@ -1,3 +1,4 @@
+import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync, existsSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
@@ -225,3 +226,18 @@ for (const lang of ['fr','en']) {
 }
 
 for(const lang of ['fr','en']){const prefix=lang==='fr'?'projets/':'en/projects/';const page=read(prefix+'carte-terrain/index.html');assert.ok(page.includes('CT1')&&page.includes('https://github.com/jasmin-abernathy/carte-terrain')&&page.includes('https://github.com/jasmin-abernathy/carte-terrain/releases'));assert.ok(read('sitemap.xml').includes('/'+prefix+'carte-terrain/'));}
+
+
+test('Carte Terrain: signed APK and native messaging are consistent in both languages', () => {
+  for (const prefix of ['projets/', 'en/projects/']) {
+    const page = read(prefix + 'carte-terrain/index.html');
+    const version = page.match(/Android (\d+\.\d+\.\d+)<\/dd>/)?.[1];
+    assert.ok(version, 'Missing published Android version');
+    const base = 'https://github.com/jasmin-abernathy/carte-terrain/releases/';
+    assert.ok(page.includes(base + 'download/android-v' + version + '/carte-terrain-' + version + '.apk'));
+    assert.ok(page.includes(base + 'tag/android-v' + version));
+    assert.ok(page.includes(base + 'download/android-v' + version + '/SHA256SUMS.txt'));
+    assert.ok(page.includes('ARM64'));
+    assert.ok(!/messagerie externe|external end-to-end encrypted messaging client/.test(page));
+  }
+});
