@@ -263,4 +263,16 @@
     <xhtml:link rel="alternate" hreflang="fr" href="https://app.lepotager.org/projets/carte-terrain/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://app.lepotager.org/en/projects/carte-terrain/"/>
   </url>
+  <url>
+    <loc>https://app.lepotager.org/projets/communist-world-simulator/</loc>
+    <lastmod>2026-12-27</lastmod>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://app.lepotager.org/projets/communist-world-simulator/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://app.lepotager.org/en/projects/communist-world-simulator/"/>
+  </url>
+  <url>
+    <loc>https://app.lepotager.org/en/projects/communist-world-simulator/</loc>
+    <lastmod>2026-12-27</lastmod>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://app.lepotager.org/projets/communist-world-simulator/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://app.lepotager.org/en/projects/communist-world-simulator/"/>
+  </url>
 </urlset>
