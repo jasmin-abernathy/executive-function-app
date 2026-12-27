@@ -44,7 +44,7 @@ while IFS= read -r path; do
     projets/*/index.html|en/projects/*/index.html) PAGES+=("$rel");;
   esac
 done < "$TMP/pages-list.txt"
-[[ "${#PAGES[@]}" -eq 48 ]] || fail "48 fiches attendues dans Git, ${#PAGES[@]} trouvées."
+[[ "${#PAGES[@]}" -eq 50 ]] || fail "50 fiches attendues dans Git, ${#PAGES[@]} trouvées."
 MM_FILES=(downloads/meds-mood/Meds-Mood.apk downloads/meds-mood/SHA256SUMS.txt downloads/meds-mood/release.json)
 MM_COUNT=0
 for rel in "${MM_FILES[@]}"; do
@@ -97,6 +97,8 @@ for lang in index.html en/index.html; do
   grep -Fq 'Dendrila Age Assurance' "$TMP/staging/$lang" || fail "Age Assurance absent: $lang"
   grep -Fq 'data-project-filter="webapps"' "$TMP/staging/$lang" || fail "Filtre Applis web absent : $lang"
   grep -Fq 'data-project-group="webapps"' "$TMP/staging/$lang" || fail "Section Applis web absente : $lang"
+  grep -Fq 'data-project-filter="games"' "$TMP/staging/$lang" || fail "Filtre Jeux absent : $lang"
+  grep -Fq 'data-project-group="games"' "$TMP/staging/$lang" || fail "Section Jeux absente : $lang"
   grep -Fq 'href="https://epub-gen.lepotager.org/"' "$TMP/staging/$lang" || fail "Lien vers l'outil EPUB en ligne absent : $lang"
   if grep -Eq 'data-project-(filter|group|category)="autres"' "$TMP/staging/$lang"; then fail "Ancienne rubrique Autres encore présente : $lang"; fi
 done
@@ -158,7 +160,7 @@ check_http() {
   http_root="https://app.lepotager.org/?_catalogue_check=$stamp"
   http_detail="https://app.lepotager.org/projets/dendrila-privacy/?_catalogue_check=$stamp"
   if curl -fsSL --max-time 20 -H 'Cache-Control: no-cache' "$http_root" -o "$TMP/public-home.html"; then
-    if grep -Fq 'class="project-card-link"' "$TMP/public-home.html" && grep -Fq 'href="https://vevak.lepotager.org/"' "$TMP/public-home.html" && grep -Fq 'href="/projets/dendrila-privacy/"' "$TMP/public-home.html" && grep -Fq 'Dendrila Forms' "$TMP/public-home.html" && grep -Fq 'data-project-group="sites"' "$TMP/public-home.html" && grep -Fq 'Dendrila Accessibility Assistant' "$TMP/public-home.html" && grep -Fq 'Dendrila Age Assurance' "$TMP/public-home.html" && grep -Fq 'simplex-chat/' "$TMP/public-home.html" && grep -Fq 'data-project-group="webapps"' "$TMP/public-home.html" && grep -Fq 'href="https://epub-gen.lepotager.org/"' "$TMP/public-home.html"; then
+    if grep -Fq 'class="project-card-link"' "$TMP/public-home.html" && grep -Fq 'href="https://vevak.lepotager.org/"' "$TMP/public-home.html" && grep -Fq 'href="/projets/dendrila-privacy/"' "$TMP/public-home.html" && grep -Fq 'Dendrila Forms' "$TMP/public-home.html" && grep -Fq 'data-project-group="sites"' "$TMP/public-home.html" && grep -Fq 'Dendrila Accessibility Assistant' "$TMP/public-home.html" && grep -Fq 'Dendrila Age Assurance' "$TMP/public-home.html" && grep -Fq 'simplex-chat/' "$TMP/public-home.html" && grep -Fq 'data-project-group="webapps"' "$TMP/public-home.html" && grep -Fq 'href="https://epub-gen.lepotager.org/"' "$TMP/public-home.html" && grep -Fq 'data-project-group="games"' "$TMP/public-home.html" && grep -Fq 'href="/projets/communist-world-simulator/"' "$TMP/public-home.html"; then
       echo "HTTP accueil : nouveau catalogue détecté."
     else
       warn "HTTP accueil : ANCIEN HTML encore servi (dossier incorrect, cache ou synchronisation non appliquée)."
